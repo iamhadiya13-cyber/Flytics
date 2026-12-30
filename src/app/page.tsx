@@ -1,15 +1,10 @@
 import Hero from "@/components/sections/Hero";
 import PartnerStrip from "@/components/sections/PartnerStrip";
-import WhyUs from "@/components/sections/WhyUs";
-import Stats from "@/components/sections/Stats";
 import SolutionGrid from "@/components/sections/SolutionGrid";
-import MigrationDiagram from "@/components/sections/MigrationDiagram";
 import ProcessTimeline from "@/components/sections/ProcessTimeline";
-import CompareSection from "@/components/sections/CompareSection";
+import ServiceHighlights from "@/components/sections/ServiceHighlights";
 import SuccessStories from "@/components/sections/SuccessStories";
 import IndustryChips from "@/components/sections/IndustryChips";
-import InsightsTeaser from "@/components/sections/InsightsTeaser";
-import CTABand from "@/components/sections/CTABand";
 
 export default function Home() {
   const jsonLd = {
@@ -20,18 +15,9 @@ export default function Home() {
     url: "https://flyticsglob.com",
     logo: "https://flytics.com/brand/logo_03.png",
     description:
-      "Flytics helps accelerating business growth through visual data insights, increase efficiency and gain a greater competitive advantage by leveraging various cloud-based technologies.",
+      "Flytics helps businesses make better decisions through data engineering, analytics, and AI, with partnerships across Oracle, Databricks, and Anthropic’s Claude Partner Network.",
     foundingDate: "2020",
     slogan: "Ease of Business Decision",
-    contactPoint: [
-      {
-        "@type": "ContactPoint",
-        contactType: "customer service",
-        email: "services@flyticsglob.com",
-        telephone: "+91-99981-01011",
-        areaServed: ["IN", "US", "Global"],
-      },
-    ],
     address: [
       {
         "@type": "PostalAddress",
@@ -58,18 +44,20 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Hero />
-      <PartnerStrip />
-      <WhyUs />
+      <div className="min-h-dvh bg-white">
+        <Hero />
+      </div>
+      <ProcessTimeline
+        eyebrow="Our Approach"
+        title="From Business Problem to Working Solution"
+        description="A clear four-step process that turns your data into faster, more confident decisions."
+        compact
+      />
       <SolutionGrid />
-      <MigrationDiagram />
-      <ProcessTimeline />
-      <CompareSection />
-      <SuccessStories />
-      <Stats />
+      <ServiceHighlights />
       <IndustryChips />
-      <InsightsTeaser />
-      <CTABand />
+      <PartnerStrip />
+      <SuccessStories />
     </>
   );
 }

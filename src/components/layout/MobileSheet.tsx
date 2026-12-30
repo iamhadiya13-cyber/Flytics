@@ -7,56 +7,12 @@ import { X, ArrowRight, Plus } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { LogoPlate } from "@/components/ui/Logo";
 import { EASE_OUT } from "@/lib/motion";
+import { navigation } from "./navigation";
 
 interface MobileSheetProps {
   isOpen: boolean;
   onClose: () => void;
 }
-
-const navLinks = [
-  {
-    title: "Services",
-    href: "/solutions",
-    subItems: [
-      { title: "Data Engineering", href: "/solutions/data-engineering" },
-      { title: "Analytics & Business Intelligence", href: "/solutions/analytics-business-intelligence" },
-      { title: "Data Integration", href: "/solutions/data-integration" },
-      { title: "Machine Learning & AI", href: "/solutions/machine-learning-ai" },
-    ],
-  },
-  { title: "Case Studies", href: "/work" },
-  {
-    title: "Platforms",
-    href: "/platforms",
-    subItems: [
-      { title: "Oracle", href: "/platforms/oracle" },
-      { title: "Databricks", href: "/platforms/databricks" },
-    ],
-  },
-  {
-    title: "Industries",
-    href: "/industries",
-    subItems: [
-      { title: "Manufacturing", href: "/industries/manufacturing" },
-      { title: "Pharma & Life Sciences", href: "/industries/pharma" },
-      { title: "Utilities", href: "/industries/utilities" },
-      { title: "Retail & CPG", href: "/industries/retail-cpg" },
-    ],
-  },
-  {
-    title: "Company",
-    href: "/about",
-    subItems: [
-      { title: "Who We Are", href: "/about#who-we-are" },
-      { title: "Our Story", href: "/about#story" },
-      { title: "Leadership", href: "/leadership" },
-      { title: "Careers", href: "/careers" },
-      { title: "Apply for a role", href: "/careers/apply" },
-      { title: "Contact", href: "/contact" },
-    ],
-  },
-  { title: "Insights", href: "/insights" },
-];
 
 export default function MobileSheet({ isOpen, onClose }: MobileSheetProps) {
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -114,11 +70,11 @@ export default function MobileSheet({ isOpen, onClose }: MobileSheetProps) {
           {/* Links */}
           <nav className="relative flex-1 overflow-y-auto px-5 pb-6 pt-2" aria-label="Mobile navigation">
             <ul className="border-t border-white/15">
-              {navLinks.map((link, idx) => {
-                const open = expanded === link.title;
+              {navigation.map((link, idx) => {
+                const open = expanded === link.name;
                 return (
                   <motion.li
-                    key={link.title}
+                    key={link.name}
                     initial={{ opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.15 + idx * 0.07, duration: 0.7, ease: EASE_OUT }}
@@ -133,14 +89,14 @@ export default function MobileSheet({ isOpen, onClose }: MobileSheetProps) {
                         <span className="w-6 text-xs font-semibold text-[#F99F33]">
                           {String(idx + 1).padStart(2, "0")}
                         </span>
-                        {link.title}
+                        {link.name}
                       </Link>
                       {link.subItems && (
                         <button
                           type="button"
-                          onClick={() => setExpanded(open ? null : link.title)}
+                          onClick={() => setExpanded(open ? null : link.name)}
                           aria-expanded={open}
-                          aria-label={`Show ${link.title} pages`}
+                          aria-label={`Show ${link.name} pages`}
                           className={
                             "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-500 " +
                             (open
@@ -193,7 +149,7 @@ export default function MobileSheet({ isOpen, onClose }: MobileSheetProps) {
               className="w-full text-center"
               onClick={onClose}
             >
-              Request an Assessment
+              Contact Us
               <ArrowRight className="h-4 w-4" />
             </Button>
           </div>

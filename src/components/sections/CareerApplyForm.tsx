@@ -25,7 +25,7 @@ type FormData = z.infer<typeof schema>;
 
 const field =
   "w-full rounded-none border-0 border-b border-[#0B1F3A]/25 bg-transparent px-0 py-3 text-base text-[#0B1F3A] transition-[border-color,box-shadow] duration-300 placeholder:text-[#5B6B80]/60 focus:border-[#2F6199] focus:shadow-[0_1px_0_0_#2F6199] focus:outline-none";
-const label = "mb-1 block text-xs font-bold uppercase tracking-wider text-[#0B1F3A]";
+const label = "mb-1 block text-sm font-semibold text-[#0B1F3A]";
 
 export default function CareerApplyForm() {
   const [submitting, setSubmitting] = useState(false);
@@ -57,7 +57,9 @@ export default function CareerApplyForm() {
   // Pre-select the role when arriving from a "Apply" button (?role=slug)
   useEffect(() => {
     const slug = new URLSearchParams(window.location.search).get("role");
-    if (slug && jobs.some((j) => j.slug === slug)) setValue("role", slug);
+    if (slug && (slug === "open-application" || jobs.some((job) => job.slug === slug))) {
+      setValue("role", slug);
+    }
   }, [setValue]);
 
   const onSubmit = async (data: FormData) => {
@@ -117,17 +119,17 @@ export default function CareerApplyForm() {
       <div className="grid gap-7 sm:grid-cols-2">
         <div>
           <label className={label} htmlFor="fullName">Full name *</label>
-          <input id="fullName" type="text" placeholder="e.g. Aditi Sharma" className={field} {...register("fullName")} />
+          <input id="fullName" autoComplete="name" type="text" placeholder="e.g. Aditi Sharma" className={field} {...register("fullName")} />
           {errors.fullName && <p className="mt-1 text-xs text-red-600">{errors.fullName.message}</p>}
         </div>
         <div>
           <label className={label} htmlFor="email">Email *</label>
-          <input id="email" type="email" placeholder="you@email.com" className={field} {...register("email")} />
+          <input id="email" autoComplete="email" type="email" placeholder="you@email.com" className={field} {...register("email")} />
           {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email.message}</p>}
         </div>
         <div>
-          <label className={label} htmlFor="phone">Phone</label>
-          <input id="phone" type="tel" placeholder="+91 ..." className={field} {...register("phone")} />
+          <label className={label} htmlFor="phone">Phone (optional)</label>
+          <input id="phone" autoComplete="tel" type="tel" placeholder="+91 ..." className={field} {...register("phone")} />
         </div>
         <div>
           <label className={label} htmlFor="experience">Experience *</label>
@@ -158,12 +160,12 @@ export default function CareerApplyForm() {
 
       <div className="grid gap-7 sm:grid-cols-2">
         <div>
-          <label className={label} htmlFor="profileUrl">LinkedIn or portfolio link</label>
+          <label className={label} htmlFor="profileUrl">LinkedIn or portfolio link (optional)</label>
           <input id="profileUrl" type="url" placeholder="https://linkedin.com/in/..." className={field} {...register("profileUrl")} />
           {errors.profileUrl && <p className="mt-1 text-xs text-red-600">{errors.profileUrl.message}</p>}
         </div>
         <div>
-          <label className={label} htmlFor="resumeUrl">Resume link</label>
+          <label className={label} htmlFor="resumeUrl">Resume link (optional)</label>
           <input id="resumeUrl" type="url" placeholder="Drive, OneDrive or Dropbox link" className={field} {...register("resumeUrl")} />
           {errors.resumeUrl && <p className="mt-1 text-xs text-red-600">{errors.resumeUrl.message}</p>}
         </div>

@@ -6,29 +6,12 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import PageHero from "@/components/ui/PageHero";
 import Button from "@/components/ui/Button";
-import FadeUp from "@/components/motion/FadeUp";
-import { 
-  Mail, 
-  MapPin, 
-  Phone, 
-  Clock, 
-  ShieldCheck, 
-  CheckCircle2, 
-  Sparkles, 
-  ArrowRight 
-} from "lucide-react";
+import { businessEmail } from "@/content/contact";
+import { ArrowRight, CheckCircle2, Clock, Mail, MapPin } from "lucide-react";
 
-const formSchema = z.object({
-  fullName: z.string().min(2, "Full name must be at least 2 characters"),
-  workEmail: z.string().email("Please enter a valid business email"),
-  company: z.string().min(2, "Company name is required"),
-  techStack: z.string().min(1, "Please select your current tech stack"),
-  message: z.string().min(10, "Please provide brief details about your data initiative"),
-  consent: z.boolean().refine((val) => val === true, "You must agree to the privacy terms"),
-  honeypot: z.string().optional(),
-});
+import { contactSchema } from "@/lib/contactSchema";
 
-type FormData = z.infer<typeof formSchema>;
+type FormData = z.infer<typeof contactSchema>;
 
 export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -41,12 +24,12 @@ export default function ContactPage() {
     formState: { errors },
     reset,
   } = useForm<FormData>({
-    resolver: zodResolver(formSchema),
+    resolver: zodResolver(contactSchema),
     defaultValues: {
       fullName: "",
       workEmail: "",
       company: "",
-      techStack: "",
+      phone: "",
       message: "",
       consent: false,
       honeypot: "",
@@ -84,13 +67,9 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title="Start a conversation."
-        description="Tell us about your current data setup, existing Oracle or Databricks infrastructure, and where you need support."
+        description="Tell us about your project, the challenges you’re facing, and where you need support."
         crumbs={[{ label: "Contact" }]}
-      >
-        <Button href="/careers/apply" variant="ghost" size="md" className="border-white/30 text-white hover:bg-white/10">
-          Looking for a job? Apply here
-        </Button>
-      </PageHero>
+      />
 
       {/* Main Form & Contact Information Grid */}
       <section className="bg-white py-20 lg:py-28">
@@ -140,10 +119,10 @@ export default function ContactPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                       {/* Name */}
                       <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider text-[#0B1F3A] mb-2">
+                        <label htmlFor="fullName" className="block text-xs font-bold uppercase tracking-wider text-[#0B1F3A] mb-2">
                           Full Name *
                         </label>
-                        <input
+                        <input id="fullName" autoComplete="name" aria-required="true"
                           type="text"
                           placeholder="Your full name"
                           className="w-full rounded-none border-0 border-b border-[#0B1F3A]/25 bg-transparent px-0 py-3 text-base text-[#0B1F3A] transition-[border-color,box-shadow] duration-300 placeholder:text-[#5B6B80]/60 focus:border-[#2F6199] focus:shadow-[0_1px_0_0_#2F6199] focus:outline-none"
@@ -156,10 +135,10 @@ export default function ContactPage() {
 
                       {/* Work Email */}
                       <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider text-[#0B1F3A] mb-2">
-                          Work Email *
+                        <label htmlFor="workEmail" className="block text-xs font-bold uppercase tracking-wider text-[#0B1F3A] mb-2">
+                          Business Email *
                         </label>
-                        <input
+                        <input id="workEmail" autoComplete="email" aria-required="true"
                           type="email"
                           placeholder="s.jenkins@enterprise.com"
                           className="w-full rounded-none border-0 border-b border-[#0B1F3A]/25 bg-transparent px-0 py-3 text-base text-[#0B1F3A] transition-[border-color,box-shadow] duration-300 placeholder:text-[#5B6B80]/60 focus:border-[#2F6199] focus:shadow-[0_1px_0_0_#2F6199] focus:outline-none"
@@ -174,12 +153,12 @@ export default function ContactPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                       {/* Company */}
                       <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider text-[#0B1F3A] mb-2">
-                          Company Name *
+                        <label htmlFor="company" className="block text-xs font-bold uppercase tracking-wider text-[#0B1F3A] mb-2">
+                          Organization / Institution Name *
                         </label>
-                        <input
+                        <input id="company" autoComplete="organization" aria-required="true"
                           type="text"
-                          placeholder="Acme Global Corporation"
+                          placeholder="Your organization or institution"
                           className="w-full rounded-none border-0 border-b border-[#0B1F3A]/25 bg-transparent px-0 py-3 text-base text-[#0B1F3A] transition-[border-color,box-shadow] duration-300 placeholder:text-[#5B6B80]/60 focus:border-[#2F6199] focus:shadow-[0_1px_0_0_#2F6199] focus:outline-none"
                           {...register("company")}
                         />
@@ -188,35 +167,32 @@ export default function ContactPage() {
                         )}
                       </div>
 
-                      {/* Current tech stack */}
+                      {/* Phone */}
                       <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider text-[#0B1F3A] mb-2">
-                          Current Tech Stack *
+                        <label htmlFor="phone" className="block text-xs font-bold uppercase tracking-wider text-[#0B1F3A] mb-2">
+                          Phone / Mobile Number (optional)
                         </label>
-                        <select
+                        <input id="phone"
+                          type="tel"
+                          autoComplete="tel"
+                          placeholder="+91 98765 43210"
                           className="w-full rounded-none border-0 border-b border-[#0B1F3A]/25 bg-transparent px-0 py-3 text-base text-[#0B1F3A] transition-[border-color,box-shadow] duration-300 placeholder:text-[#5B6B80]/60 focus:border-[#2F6199] focus:shadow-[0_1px_0_0_#2F6199] focus:outline-none"
-                          {...register("techStack")}
-                        >
-                          <option value="">Select</option>
-                          <option value="oracle">Oracle ERP / Database</option>
-                          <option value="databricks">Databricks</option>
-                          <option value="both">Both</option>
-                          <option value="other">Other</option>
-                        </select>
-                        {errors.techStack && (
-                          <p className="mt-1 text-xs text-red-600">{errors.techStack.message}</p>
+                          {...register("phone")}
+                        />
+                        {errors.phone && (
+                          <p className="mt-1 text-xs text-red-600">{errors.phone.message}</p>
                         )}
                       </div>
                     </div>
 
                     {/* Message */}
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-[#0B1F3A] mb-2">
+                      <label htmlFor="message" className="block text-xs font-bold uppercase tracking-wider text-[#0B1F3A] mb-2">
                         How can we help? *
                       </label>
-                      <textarea
+                      <textarea id="message" aria-required="true"
                         rows={4}
-                        placeholder="Tell us about your current infrastructure and where you need support."
+                        placeholder="Describe your project or the problem you’d like to solve."
                         className="w-full rounded-none border-0 border-b border-[#0B1F3A]/25 bg-transparent px-0 py-3 text-base text-[#0B1F3A] transition-[border-color,box-shadow] duration-300 placeholder:text-[#5B6B80]/60 focus:border-[#2F6199] focus:shadow-[0_1px_0_0_#2F6199] focus:outline-none"
                         {...register("message")}
                       />
@@ -248,7 +224,7 @@ export default function ContactPage() {
                       className="w-full font-bold shadow-lg shadow-[#F99F33]/25"
                       disabled={isSubmitting}
                     >
-                      {isSubmitting ? "Sending..." : "Start a conversation"}
+                      {isSubmitting ? "Sending..." : "Send Inquiry"}
                       <ArrowRight className="h-4 w-4" />
                     </Button>
 
@@ -290,21 +266,18 @@ export default function ContactPage() {
               <div>
                 <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#2F6199]">
                   <span className="h-px w-10 bg-[#F99F33]" />
-                  Direct contact
+                  Contact, offices &amp; partnerships
                 </p>
-                <div className="mt-6 space-y-5 text-sm">
-                  <a href="mailto:services@flyticsglob.com" className="link-underline flex items-center gap-3 font-semibold text-[#2F6199]">
-                    <Mail className="h-4 w-4 text-[#F99F33]" />
-                    services@flyticsglob.com
-                  </a>
-                  <p className="flex items-center gap-3 font-semibold text-[#0B1F3A]">
-                    <Phone className="h-4 w-4 text-[#F99F33]" />
-                    +91 99981 01011
-                  </p>
-                </div>
+                <a
+                  href={`mailto:${businessEmail}`}
+                  className="link-underline mt-5 inline-flex max-w-full items-center gap-2 text-sm font-semibold text-[#2F6199] hover:text-[#1B3F6B]"
+                >
+                  <Mail aria-hidden="true" className="h-4 w-4 shrink-0 text-[#F99F33]" />
+                  <span className="break-all">{businessEmail}</span>
+                </a>
                 <p className="mt-5 text-sm text-[#5B6B80]">
                   <span className="font-bold text-[#0B1F3A]">Partnerships:</span>{" "}
-                  Databricks Certified Partner | Oracle Partner Network
+                  Databricks Certified Partner | Oracle Partner Network | Claude Partner Network
                 </p>
 
                 <div className="mt-8 grid gap-6 border-t border-[#0B1F3A]/15 pt-6 text-sm text-[#5B6B80] sm:grid-cols-2 lg:grid-cols-1">

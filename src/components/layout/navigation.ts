@@ -1,0 +1,80 @@
+import {
+  BarChart3, BookOpen, Briefcase, Building2, Cpu, Database, Factory, FileCode,
+  CalendarDays, Landmark, Network, Newspaper, ShieldAlert, ShoppingCart, Users, Zap, type LucideIcon,
+} from "lucide-react";
+import { industries } from "@/content/industries";
+import { serviceOfferings, solutionOfferings } from "@/content/solutions";
+import type { Solution } from "@/types/content";
+
+interface MenuItem {
+  title: string;
+  href: string;
+  description: string;
+  icon: LucideIcon;
+}
+
+interface NavigationItem {
+  name: string;
+  href: string;
+  overviewLabel?: string;
+  subItems?: MenuItem[];
+}
+
+const icons: Record<string, LucideIcon> = {
+  BarChart3, Building2, CalendarDays, Cpu, Database, Factory, FileCode, Landmark, Network, ShieldAlert, ShoppingCart, Zap,
+};
+
+function offeringLink(offering: Solution): MenuItem {
+  return {
+    title: offering.title,
+    href: `/solutions/${offering.slug}`,
+    description: offering.tagline ?? offering.description,
+    icon: icons[offering.icon],
+  };
+}
+
+export const navigation: NavigationItem[] = [
+  {
+    name: "Service",
+    href: "/solutions",
+    overviewLabel: "Explore services",
+    subItems: solutionOfferings.map(offeringLink),
+  },
+  {
+    name: "Solution",
+    href: "/services",
+    overviewLabel: "Explore solutions",
+    subItems: serviceOfferings.map(offeringLink),
+  },
+  {
+    name: "Industries",
+    href: "/industries",
+    overviewLabel: "Explore industries",
+    subItems: industries.map((industry) => ({
+      title: industry.title,
+      href: `/industries/${industry.slug}`,
+      description: industry.description,
+      icon: icons[industry.icon],
+    })),
+  },
+  {
+    name: "Insights",
+    href: "/insights",
+    subItems: [
+      { title: "Case Studies", href: "/work", description: "Client challenges, solutions and results", icon: BookOpen },
+      { title: "Insights", href: "/insights", description: "Articles on data engineering, analytics and AI", icon: Newspaper },
+    ],
+  },
+  { name: "Partnerships", href: "/platforms" },
+  {
+    name: "About",
+    href: "/about",
+    overviewLabel: "About Flytics",
+    subItems: [
+      { title: "Who We Are", href: "/about#who-we-are", description: "Who we are and how we help businesses", icon: Building2 },
+      { title: "Our Story", href: "/about#story", description: "From visual analytics to AI-driven insights", icon: BookOpen },
+      { title: "Leadership", href: "/leadership", description: "Meet the people guiding our practice", icon: Users },
+      { title: "Careers", href: "/careers", description: "Open roles and how to apply", icon: Briefcase },
+    ],
+  },
+];

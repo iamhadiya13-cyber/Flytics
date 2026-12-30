@@ -21,17 +21,11 @@ export function organizationSchema() {
     url: BASE_URL,
     logo: `${BASE_URL}/logo.png`,
     description:
-      "Flytics is a data engineering and analytics company, an Oracle and Databricks partner, helping enterprises make smarter business decisions.",
+      "Flytics is an enterprise data engineering and analytics company with partnerships across Oracle, Databricks, and Anthropic’s Claude Partner Network.",
     sameAs: [
       "https://www.linkedin.com/company/flytics",
       "https://twitter.com/flytics",
     ],
-    contactPoint: {
-      "@type": "ContactPoint",
-      contactType: "sales",
-      email: "contact@flytics.com",
-      availableLanguage: ["English"],
-    },
   } as const;
 }
 

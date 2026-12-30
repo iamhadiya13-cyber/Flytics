@@ -4,7 +4,7 @@ import Button from "@/components/ui/Button";
 import FadeUp from "@/components/motion/FadeUp";
 import { ArrowRight } from "lucide-react";
 
-/** Full-bleed dark feature, one huge metric, text on the open background. */
+/** Featured case study. */
 export default function CaseStudyCard() {
   const featured = caseStudies[0];
 
@@ -18,28 +18,28 @@ export default function CaseStudyCard() {
         <SectionHeader
           invert
           eyebrow="Proven impact"
-          title="One project, measured"
-          description="How a global enterprise turned a slow batch estate into a decision engine."
+          title="Earlier supply chain reporting"
+          description="How teams can get inventory reports ready sooner."
         />
 
         <div className="mt-16 grid gap-14 lg:grid-cols-12 lg:gap-10">
-          {/* metric */}
+          {/* Outcome */}
           <FadeUp className="lg:col-span-5">
             <p className="font-[family-name:var(--font-sora)] text-[clamp(5rem,12vw,9rem)] font-extrabold leading-none text-gradient-brand">
-              40%
+              Earlier
             </p>
             <p className="mt-4 font-[family-name:var(--font-sora)] text-xl font-semibold">
-              Faster reporting
+              Inventory reporting
             </p>
             <p className="mt-2 max-w-xs text-sm text-white/60">
-              From 72-hour batch cycles to sub-15-minute streaming analytics.
+              Focus on the data loads that delay decisions.
             </p>
           </FadeUp>
 
           {/* story */}
           <FadeUp delay={0.1} className="lg:col-span-7">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#72A6D9]">
-              {featured.industry} &middot; {featured.client}
+              {featured.industry}
             </p>
             <h3 className="mt-4 font-[family-name:var(--font-sora)] text-2xl font-bold leading-tight sm:text-3xl">
               {featured.title}

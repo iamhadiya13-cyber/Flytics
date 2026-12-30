@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/ui/PageHero";
 import Accordion from "@/components/ui/Accordion";
+import { businessEmail } from "@/content/contact";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Flytics",
@@ -45,9 +46,9 @@ const sections = [
     title: "Contact",
     content: (
       <p>
-        For privacy inquiries or data removal requests, contact our compliance office at{" "}
-        <a href="mailto:privacy@flytics.com" className="font-bold text-[#2F6199] hover:underline">
-          privacy@flytics.com
+        For privacy inquiries or data removal requests, email us at{" "}
+        <a href={`mailto:${businessEmail}`} className="font-bold text-[#2F6199] hover:underline">
+          {businessEmail}
         </a>
         .
       </p>

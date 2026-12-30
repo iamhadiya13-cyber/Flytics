@@ -7,18 +7,21 @@ export type IconName = string;
 
 /** A solution / service offering */
 export interface Solution {
+  category: "Solution" | "Service";
   id: string;
   slug: string;
   title: string;
   /** short line shown under the title */
   tagline?: string;
   description: string;
+  homepageSummary?: string;
   icon: IconName;
-  features: string[];
+  contactLabel: string;
+  features: { title: string; description: string }[];
   /** measured outcomes; leave empty until real figures exist */
   outcomes: string[];
-  /** optional 1-2 line client evidence shown under the service */
-  evidence?: string;
+  /** Performance figure shown on the detail page. */
+  metric?: { value: string; label: string };
 }
 
 /** Client case study / success story */
@@ -26,12 +29,12 @@ export interface CaseStudy {
   id: string;
   slug: string;
   title: string;
-  client: string;
+
   industry: string;
   challenge: string;
   solution: string;
   results: string[];
-  testimonial?: string;
+
   image?: string;
 }
 
@@ -41,10 +44,10 @@ export interface Article {
   slug: string;
   title: string;
   excerpt: string;
-  author: string;
-  publishedAt: string;
-  category: string;
-  readingTime: number;
+  sections: { title: string; description: string }[];
+
+  category: "Data migration" | "Supply chain" | "Data engineering";
+
   image?: string;
 }
 
@@ -76,8 +79,8 @@ export interface Industry {
   slug: string;
   title: string;
   description: string;
-  painPoints: string[];
-  useCases: string[];
+  challenge: string;
+  useCases: { title: string; description: string }[];
   icon: IconName;
 }
 

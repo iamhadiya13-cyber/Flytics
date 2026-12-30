@@ -5,25 +5,29 @@ import type { ReactNode, CSSProperties } from "react";
 
 interface MarqueeProps {
   children: ReactNode;
+  duplicate?: ReactNode;
   speed?: number;
   pauseOnHover?: boolean;
   direction?: "left" | "right";
   className?: string;
+  trackClassName?: string;
 }
 
 export default function Marquee({
   children,
+  duplicate,
   speed = 40,
   pauseOnHover = true,
   direction = "left",
   className,
+  trackClassName,
 }: MarqueeProps) {
   const animationDirection = direction === "left" ? "normal" : "reverse";
 
   return (
     <div
       className={cn(
-        "group relative flex gap-[var(--gap)] overflow-hidden [--gap:1rem]",
+        "group relative flex gap-[var(--gap)] overflow-hidden [--gap:1rem] has-[:focus-visible]:overflow-x-auto",
         className
       )}
       role="marquee"
@@ -33,8 +37,10 @@ export default function Marquee({
         <div
           key={i}
           className={cn(
-            "flex shrink-0 items-center gap-[var(--gap)] motion-safe:animate-marquee",
-            pauseOnHover && "group-hover:[animation-play-state:paused]"
+            "flex shrink-0 items-center gap-[var(--gap)] motion-safe:animate-marquee group-focus-within:[animation-play-state:paused] group-has-[:focus-visible]:animate-none!",
+            pauseOnHover && "group-hover:[animation-play-state:paused]",
+            i === 1 && "motion-reduce:hidden group-has-[:focus-visible]:hidden",
+            trackClassName,
           )}
           style={
             {
@@ -43,8 +49,9 @@ export default function Marquee({
             } as CSSProperties
           }
           aria-hidden={i === 1}
+          inert={i === 1 && duplicate === undefined}
         >
-          {children}
+          {i === 1 ? duplicate ?? children : children}
         </div>
       ))}
     </div>

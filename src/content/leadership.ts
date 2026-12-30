@@ -9,22 +9,22 @@ export interface LeaderProfile {
 }
 
 export const leadershipIntro =
-  "Our leadership team combines deep technical expertise in enterprise data architecture with hands-on experience in cloud transformations. As certified Databricks and Oracle practitioners, we focus on delivering reliable, quiet systems that solve real operational challenges without unnecessary complexity.";
+  "Our leaders work with clients to plan cloud migrations, design data platforms, and connect technical decisions to business goals.";
 
 export const leaders: LeaderProfile[] = [
   {
     id: "nikunj-patel",
     name: "Nikunj Patel",
     role: "CEO",
-    bio: "Nikunj Patel guides enterprise data strategy and digital transformation at Flytics, helping organizations bridge the gap between complex legacy databases and modern, real-time intelligence.",
+    bio: "Nikunj helps clients move from legacy databases to cloud platforms that support real-time reporting.",
     specialization: "Enterprise Strategy, Databricks Lakehouse Architecture, Client Advisory",
   },
   {
     id: "krishna-kant",
     name: "Krishna Kant",
     role: "Director | Sales & Partnerships",
-    bio: "Krishna Kant leads sales and partnerships at Flytics, working with clients and with the Databricks and Oracle partner communities so every engagement starts from a clear business goal.",
-    specialization: "Client Partnerships, Databricks and Oracle Alliances",
+    bio: "Krishna works with clients and technology partners to define project goals and choose the right tools.",
+    specialization: "Client Partnerships, Databricks, Oracle, and the Claude Partner Network",
   },
 ];
 
@@ -32,16 +32,16 @@ export const leadershipValues = [
   {
     title: "Hands-on Expertise",
     description:
-      "Our leaders stay actively involved in client architecture and technical strategy rather than managing from a distance.",
+      "Our leaders join architecture reviews and help teams make technical decisions.",
   },
   {
     title: "Partner Alignment",
     description:
-      "Deeply connected with the Databricks and Oracle technical communities to ensure our clients leverage the latest platform features and best practices.",
+      "We work with Databricks, Oracle, and the Claude Partner Network to bring data engineering and AI to client projects.",
   },
   {
     title: "Focus on Value",
     description:
-      "Committed to building self-sustaining systems and giving your internal team full ownership upon project completion.",
+      "We train your team to manage and improve the systems we build together.",
   },
 ];

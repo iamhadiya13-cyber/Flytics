@@ -1,62 +1,45 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import PageHero from "@/components/ui/PageHero";
 import SectionHeader from "@/components/ui/SectionHeader";
-import CTABand from "@/components/sections/CTABand";
-import FadeUp from "@/components/motion/FadeUp";
-import Button from "@/components/ui/Button";
+import { caseStudies } from "@/content/case-studies";
 import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Case Studies | Client Case Studies",
-  description:
-    "How we help enterprises modernize their data infrastructure using Databricks and Oracle.",
+  title: "Case Studies | Flytics",
+  description: "See how teams improved reporting, connected data sources, and modernized their data platforms.",
 };
-
-const formula = [
-  { title: "The Challenge", text: "What was broken or inefficient?" },
-  { title: "The Solution", text: "How Flytics built the Databricks/Oracle pipeline." },
-  { title: "The Result", text: "Metrics and outcomes." },
-];
 
 export default function WorkPage() {
   return (
     <>
       <PageHero
         eyebrow="Case Studies"
-        title="Client Case Studies"
-        description="How we help enterprises modernize their data infrastructure using Databricks and Oracle."
+        title="Client testimonials"
+        description={metadata.description ?? undefined}
         crumbs={[{ label: "Case Studies" }]}
       />
-
-      <section className="bg-white py-20 lg:py-28">
+      <section className="bg-white py-16 lg:py-20">
         <div className="mx-auto max-w-[1200px] px-4 md:px-8">
-          <SectionHeader eyebrow="How each story is told" title="Challenge, solution, result" />
-
-          <div className="mt-14 grid gap-12 md:grid-cols-3">
-            {formula.map((f, idx) => (
-              <FadeUp key={f.title} delay={idx * 0.1}>
-                <p className="font-[family-name:var(--font-sora)] text-5xl font-extrabold text-[#F99F33]/70">
-                  {String(idx + 1).padStart(2, "0")}
-                </p>
-                <h3 className="mt-4 border-t border-[#0B1F3A]/15 pt-4 font-[family-name:var(--font-sora)] text-xl font-bold text-[#0B1F3A]">
-                  {f.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#5B6B80]">{f.text}</p>
-              </FadeUp>
+          <SectionHeader eyebrow="Our work" title="Featured projects" />
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {caseStudies.map((project) => (
+              <Link
+                key={project.slug}
+                href={`/work/${project.slug}`}
+                className="group flex flex-col gap-4 rounded-2xl border border-[#E3ECF5] p-6 shadow-sm hover:border-[#72A6D9]"
+              >
+                <p className="text-base font-semibold text-[#2F6199]">{project.industry}</p>
+                <h3 className="text-xl font-bold text-[#0B1F3A]">{project.title}</h3>
+                <span className="mt-auto inline-flex items-center gap-2 font-semibold text-[#2F6199]">
+                  Read case study
+                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                </span>
+              </Link>
             ))}
           </div>
-
-          <FadeUp className="mt-16 flex flex-col items-start gap-6 border-t border-[#0B1F3A]/15 pt-10 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-lg text-[#0B1F3A]">Our first published case studies are coming soon.</p>
-            <Button href="/contact" variant="primary" size="md">
-              Contact us
-              <ArrowRight className="h-4 w-4" />
-            </Button>
-          </FadeUp>
         </div>
       </section>
-
-      <CTABand />
     </>
   );
 }

@@ -7,7 +7,7 @@ import { ArrowUpRight } from "lucide-react";
 /** Editorial reading list: no cards, one hairline row per article. */
 export default function InsightsTeaser() {
   return (
-    <section className="bg-[#F7FAFD] py-20 lg:py-28">
+    <section className="border-t border-[#E3ECF5] bg-white py-20 lg:py-28">
       <div className="mx-auto max-w-[1200px] px-4 md:px-8">
         <SectionHeader
           eyebrow="Insights"
@@ -29,7 +29,7 @@ export default function InsightsTeaser() {
                   <h3 className="col-span-11 font-[family-name:var(--font-sora)] text-xl font-bold leading-snug text-[#0B1F3A] transition-transform duration-500 group-hover:translate-x-2 sm:col-span-8 lg:text-2xl">
                     {item.title}
                     <span className="mt-2 block text-sm font-normal text-[#5B6B80]">
-                      {item.author} &middot; {item.readingTime} min read
+                      Read article
                     </span>
                   </h3>
                   <ArrowUpRight className="col-span-1 justify-self-end text-[#2F6199] transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#F99F33]" />

@@ -10,29 +10,25 @@ const stats = [
   { value: 45, suffix: "%", label: "Lower TCO", detail: "Right-sized, optimised cloud compute" },
 ];
 
-/** Full-bleed dark band, numbers separated by hairlines (no boxes). */
+/** Statistics separated by hairlines. */
 export default function Stats() {
   return (
-    <section className="relative overflow-hidden bg-[#0B1F3A] py-20 text-white lg:py-24">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-32 top-1/2 h-[420px] w-[420px] -translate-y-1/2 rounded-full bg-[#F99F33]/10 blur-[120px]"
-      />
-      <div className="relative mx-auto max-w-[1200px] px-4 md:px-8">
+    <section className="border-y border-[#E3ECF5] bg-white py-20 lg:py-24">
+      <div className="mx-auto max-w-[1200px] px-4 md:px-8">
         <dl className="grid grid-cols-2 gap-y-12 lg:grid-cols-4">
           {stats.map((stat, idx) => (
             <FadeUp
               key={stat.label}
               delay={idx * 0.1}
-              className="px-2 lg:border-l lg:border-white/15 lg:px-8 lg:first:border-l-0 lg:first:pl-0"
+              className="px-2 lg:border-l lg:border-[#0B1F3A]/15 lg:px-8 lg:first:border-l-0 lg:first:pl-0"
             >
               <dd className="font-[family-name:var(--font-sora)] text-4xl font-extrabold leading-none sm:text-5xl lg:text-6xl">
-                <CountUp end={stat.value} suffix={stat.suffix} className="text-[#F99F33]" />
+                <CountUp end={stat.value} suffix={stat.suffix} className="text-[#2F6199]" />
               </dd>
-              <dt className="mt-4 font-[family-name:var(--font-sora)] text-base font-semibold text-white">
+              <dt className="mt-4 font-[family-name:var(--font-sora)] text-base font-semibold text-[#0B1F3A]">
                 {stat.label}
               </dt>
-              <p className="mt-1 max-w-[16rem] text-sm text-white/55">{stat.detail}</p>
+              <p className="mt-1 max-w-[16rem] text-sm text-[#5B6B80]">{stat.detail}</p>
             </FadeUp>
           ))}
         </dl>

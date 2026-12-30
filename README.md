@@ -14,7 +14,7 @@ Live Reference: [flyticsglob.com](http://flyticsglob.com/index.html)
 - **Legal Entities**:
   - **India**: Figurative Analytics Pvt. Ltd. — C-1305, Ganesh Glory 11, Opp. BSNL, Jagatpur Road, Jagatpur, Ahmedabad - 382470, Gujarat, India.
   - **USA**: Figurative Analytics LLC — 16192 Coastal Hwy, Lewes, Sussex County, Delaware 19958, USA.
-- **Official Inquiries**: `information@flyticsglob.com`
+- **Business inquiries**: Use the contact form at `/contact`.
 - **Official Channels**:
   - LinkedIn: `https://www.linkedin.com/company/flytics/`
   - Instagram: `https://www.instagram.com/flytics_03/`
@@ -485,7 +485,7 @@ The client supplied the final copy for Pages 1 to 5. It is now in the site; edit
 | Contact | `src/app/contact/page.tsx`, `api/contact/route.ts` | Page 5; fields: name, work email, company, current tech stack, how can we help |
 | Case Studies | `src/app/work/page.tsx` | Placeholder page with the Challenge, Solution, Result formula until studies are ready |
 
-Navigation labels: **Services, Case Studies, Platforms, Industries, Company (Who We Are, Our Story, Leadership, Careers, Contact), Insights**. Business contact email: `services@flyticsglob.com`.
+Navigation labels: **Solution & Service, Case Studies, Ecosystem, Industries, Company (Who We Are, Our Story, Leadership, Careers, Contact), Insights**.
 
 Sections not covered by the supplied copy were kept as they were: Industries, Platforms, Insights, Careers and the home Stats band. **Stats numbers and the old case-study data are sample figures and must be replaced with approved facts before launch.**
 

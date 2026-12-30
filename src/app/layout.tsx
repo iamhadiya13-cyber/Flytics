@@ -14,16 +14,17 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL("https://flytics.com"),
   title: {
-    default: "Flytics | Ease of Business Decision | Oracle & Databricks Partner",
+    default: "Flytics | Oracle, Databricks & Claude Partner",
     template: "%s | Flytics",
   },
   description:
-    "Data architecture and artificial intelligence. We help enterprise teams turn disparate operational data into reliable systems for strategy, automation, and long-term stability. Databricks Certified Partner and Oracle Partner Network.",
+    "Flytics delivers enterprise data engineering, analytics, and AI. Our partnerships include Databricks, Oracle, and Anthropic’s Claude Partner Network.",
   keywords: [
     "data platform modernisation",
     "Oracle to Databricks migration",
     "Databricks partner",
     "Oracle partner",
+    "Claude Partner Network",
     "supply chain analytics",
     "utility analytics",
     "lakehouse architecture",
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
     siteName: "Flytics",
     title: "Flytics | Ease of Business Decision",
     description:
-      "Clear data. Better decisions. Data engineering, analytics, integration and AI on Databricks and Oracle.",
+      "Clear data. Better decisions. Enterprise data engineering on Databricks and Oracle, with AI-driven analytics using Claude.",
     images: [
       {
         url: "/brand/logo_03.png",
@@ -51,7 +52,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Flytics | Ease of Business Decision",
     description:
-      "Enterprise data solutions powered by official Oracle and Databricks partnerships.",
+      "Enterprise data engineering and analytics with Oracle, Databricks, and Anthropic’s Claude Partner Network.",
   },
   robots: {
     index: true,
@@ -76,7 +77,7 @@ export default function RootLayout({
         </a>
         <LenisProvider>
           <FloatingNavbar />
-          <main id="main-content" className="flex-1">
+          <main id="main-content" className="flex-1 bg-white">
             {children}
           </main>
           <Footer />

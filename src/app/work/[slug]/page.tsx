@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { caseStudies } from "@/content/case-studies";
 import PageHero from "@/components/ui/PageHero";
-import CTABand from "@/components/sections/CTABand";
 import Accordion from "@/components/ui/Accordion";
 import SectionHeader from "@/components/ui/SectionHeader";
 import FadeUp from "@/components/motion/FadeUp";
@@ -45,7 +44,7 @@ export default async function CaseStudyDetailPage({
   return (
     <>
       <PageHero
-        eyebrow={`${project.industry} · ${project.client}`}
+        eyebrow={`${project.industry}`}
         title={project.title}
         crumbs={[{ label: "Work", href: "/work" }, { label: project.industry }]}
       />
@@ -85,7 +84,7 @@ export default async function CaseStudyDetailPage({
                 {
                   id: "results",
                   title: "The results",
-                  summary: `${project.results.length} measurable outcomes`,
+                  summary: `${project.results.length} outcomes`,
                   content: (
                     <ul className="border-t border-[#0B1F3A]/10">
                       {project.results.map((res, idx) => (
@@ -108,29 +107,8 @@ export default async function CaseStudyDetailPage({
         </div>
       </section>
 
-      {/* Testimonial */}
-      {project.testimonial && (
-        <section className="bg-white py-20 lg:py-28">
-          <FadeUp className="mx-auto max-w-[900px] px-4 md:px-8">
-            <span
-              aria-hidden="true"
-              className="font-[family-name:var(--font-sora)] text-8xl font-extrabold leading-none text-[#F99F33]"
-            >
-              &ldquo;
-            </span>
-            <blockquote className="-mt-6 font-[family-name:var(--font-sora)] text-2xl font-semibold leading-snug text-[#0B1F3A] sm:text-3xl">
-              {project.testimonial}
-            </blockquote>
-            <p className="mt-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#2F6199]">
-              <span className="h-px w-10 bg-[#F99F33]" />
-              {project.client}
-            </p>
-          </FadeUp>
-        </section>
-      )}
-
       {/* Next project */}
-      <section className="border-t border-[#0B1F3A]/15 bg-[#F7FAFD] py-12">
+      <section className="border-t border-[#0B1F3A]/15 bg-white py-12">
         <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-6 px-4 md:px-8 sm:flex-row sm:items-center">
           <Link href="/work" className="link-underline text-sm font-semibold text-[#5B6B80] hover:text-[#0B1F3A]">
             &larr; Back to all case studies
@@ -144,8 +122,6 @@ export default async function CaseStudyDetailPage({
           </Link>
         </div>
       </section>
-
-      <CTABand />
     </>
   );
 }

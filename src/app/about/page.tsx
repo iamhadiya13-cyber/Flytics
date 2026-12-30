@@ -1,40 +1,46 @@
-import type { Metadata } from "next";
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, CodeXml, Handshake, Users } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import SectionHeader from "@/components/ui/SectionHeader";
-import CTABand from "@/components/sections/CTABand";
-import Accordion from "@/components/ui/Accordion";
-import Button from "@/components/ui/Button";
-import FadeUp from "@/components/motion/FadeUp";
-import { ArrowRight } from "lucide-react";
+import Card from "@/components/ui/Card";
+import ProcessTimeline from "@/components/sections/ProcessTimeline";
+import PartnerStrip from "@/components/sections/PartnerStrip";
 
-export const metadata: Metadata = {
-  title: "About Us | Pragmatic Data Engineering",
-  description:
-    "We build clean, secure, and quiet infrastructure that gives leadership total clarity over their operations.",
+export const metadata = {
+  title: "About Flytics",
+  description: "Meet the people behind Flytics and learn how we help businesses make better decisions with data.",
 };
 
-const commitments = [
+const journey = [
   {
-    title: "Engineering First",
-    description:
-      "We prioritize stable code, secure architectures, and verifiable data over short-term shortcuts.",
+    title: "Visual analytics",
+    description: "We started by building interactive dashboards so business teams could explore trends and understand what was driving performance.",
   },
   {
-    title: "Built on Industry Standards",
-    description:
-      "By specializing strictly in Databricks and Oracle ecosystems, we ensure your data stack is enterprise-ready, compliant, and scalable.",
+    title: "Data engineering and integration",
+    description: "As clients began comparing figures across systems, we helped them connect those sources and automate the work of preparing data for reports.",
   },
   {
-    title: "Complete System Handover",
-    description:
-      "We do not build black boxes. Every system we deploy comes with thorough documentation and team training so you maintain complete ownership of your data.",
+    title: "AI-driven analytics",
+    description: "Today, our partnerships with Databricks, Oracle, and Anthropic help us build on that foundation. Teams can use AI to identify supply chain disruptions and see which orders need attention first.",
   },
 ];
-
-const partners = [
-  { name: "Databricks", src: "/partners/databricks.svg" },
-  { name: "Oracle", src: "/partners/oracle.svg" },
+const commitments = [
+  {
+    title: "Reliable engineering",
+    icon: CodeXml,
+    description: "We test data quality and build systems your teams can rely on for day-to-day decisions.",
+  },
+  {
+    title: "Business priorities",
+    icon: Handshake,
+    description: "We agree on the decisions your team needs to make before choosing the tools to support them.",
+  },
+  {
+    title: "Team ownership",
+    icon: Users,
+    description: "We document the system and train your team to manage it after handover.",
+  },
 ];
 
 export default function AboutPage() {
@@ -42,88 +48,64 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About us"
-        title="Pragmatic data engineering for growing enterprises."
-        description="We build clean, secure, and quiet infrastructure that gives leadership total clarity over their operations."
+        title="Making business decisions easier"
+        description={metadata.description}
         crumbs={[{ label: "About" }]}
       />
 
-      {/* Story & philosophy */}
-      <section id="who-we-are" className="scroll-mt-28 bg-white py-20 lg:py-28">
-        <div className="mx-auto grid max-w-[1200px] gap-10 px-4 md:px-8 lg:grid-cols-12">
-          <FadeUp className="lg:col-span-4">
-            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#2F6199]">
-              <span className="h-px w-10 bg-[#F99F33]" />
-              Our story
-            </p>
-            <h2 className="mt-5 font-[family-name:var(--font-sora)] text-3xl font-bold leading-tight text-[#0B1F3A] lg:text-4xl">
-              Structure, not more data.
-            </h2>
-          </FadeUp>
-          <FadeUp delay={0.1} className="space-y-6 text-[1.0625rem] leading-[1.8] text-[#5B6B80] lg:col-span-8">
-            <p>
-              Many organizations struggle not from a lack of data, but from a lack of structure.
-              Information remains trapped in legacy databases, reports take days to compile manually,
-              and leadership is forced to make critical decisions based on outdated metrics.
+      <section id="who-we-are" className="scroll-mt-28 bg-white py-14 lg:py-20">
+        <div className="mx-auto max-w-[1200px] px-4 md:px-8">
+          <SectionHeader eyebrow="Company" title="Who We Are" />
+          <div className="mt-6 max-w-4xl space-y-4 text-base leading-relaxed text-[#5B6B80]">
+            <p className="text-lg font-medium leading-relaxed text-[#0B1F3A]">
+              Flytics brings together data engineers, analysts, and industry specialists to help
+              businesses make better decisions with their data.
             </p>
             <p>
-              Flytics was founded to solve this problem. As certified Databricks and Oracle partners,
-              we focus on building quiet, reliable data infrastructure. We do not build flashy, overly
-              complex systems that break when your team scales. Instead, we build automated pipelines,
-              clean governance models, and straightforward analytics dashboards that run predictably in
-              the background.
+              We work with your team to understand the questions behind each report. For example,
+              a retail team might need to know which products risk running out. We connect sales
+              and inventory records, automate updates, and build dashboards that let the team
+              explore stock levels by product and location.
             </p>
-          </FadeUp>
+          </div>
+          <Link href="/leadership" className="mt-6 inline-flex items-center gap-2 text-base font-bold text-[#2F6199] hover:text-[#1B3F6B]">
+            Meet our leadership
+            <ArrowRight aria-hidden="true" className="h-4 w-4" />
+          </Link>
         </div>
       </section>
 
-      {/* Core commitments */}
-      <section id="story" className="scroll-mt-28 bg-[#F7FAFD] py-20 lg:py-28">
+      <section id="story" className="scroll-mt-28 border-t border-[#E3ECF5] bg-[#F6F9FC] py-14 lg:py-20">
         <div className="mx-auto max-w-[1200px] px-4 md:px-8">
-          <SectionHeader eyebrow="Our Core Commitments" title="How we build" />
-          <FadeUp className="mt-14">
-            <Accordion
-              defaultOpenId={commitments[0].title}
-              items={commitments.map((c) => ({
-                id: c.title,
-                title: c.title,
-                content: <p className="max-w-3xl text-base leading-relaxed">{c.description}</p>,
-              }))}
-            />
-          </FadeUp>
-        </div>
-      </section>
-
-      {/* Partners + leadership link */}
-      <section id="partners" className="scroll-mt-28 bg-white py-20 lg:py-24">
-        <div className="mx-auto max-w-[1200px] px-4 md:px-8">
-          <SectionHeader
-            eyebrow="Partners"
-            title="Certified on Databricks and Oracle"
-            description="Built on the platforms enterprises already trust."
-          />
-          <FadeUp className="mt-14 grid grid-cols-1 items-center gap-10 border-t border-[#0B1F3A]/15 pt-12 sm:grid-cols-2">
-            {partners.map((p) => (
-              <div key={p.name} className="flex justify-center">
-                <Image
-                  src={p.src}
-                  alt={p.name}
-                  width={180}
-                  height={40}
-                  className="h-10 w-[180px] object-contain opacity-80 transition-opacity duration-500 hover:opacity-100"
-                />
-              </div>
+          <SectionHeader eyebrow="Our journey" title="Our Story" />
+          <ol className="mt-9 max-w-4xl border-l border-[#B8D0E9]">
+            {journey.map(({ title, description }) => (
+              <li key={title} className="relative pb-8 pl-7 last:pb-0 sm:pl-10">
+                <span aria-hidden="true" className="absolute -left-1.5 top-2.5 size-3 rounded-full bg-[#F99F33]" />
+                <h3 className="text-xl font-bold text-[#0B1F3A]">{title}</h3>
+                <p className="mt-2 text-base leading-relaxed text-[#5B6B80]">{description}</p>
+              </li>
             ))}
-          </FadeUp>
-          <FadeUp className="mt-12 flex justify-center">
-            <Button href="/leadership" variant="secondary" size="lg">
-              Meet the leadership
-              <ArrowRight className="h-4 w-4" />
-            </Button>
-          </FadeUp>
+          </ol>
+        </div>
+      </section>
+      <section className="border-t border-[#E3ECF5] bg-white py-16 lg:py-20">
+        <div className="mx-auto max-w-[1200px] px-4 md:px-8">
+          <SectionHeader eyebrow="Our commitments" title="What clients can expect" />
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {commitments.map(({ icon: Icon, title, description }) => (
+              <Card key={title} hover={false}>
+                <Icon aria-hidden="true" className="mb-4 h-7 w-7 text-[#2F6199]" />
+                <h3 className="text-xl font-bold text-[#0B1F3A]">{title}</h3>
+                <p className="mt-2 text-base leading-relaxed text-[#5B6B80]">{description}</p>
+              </Card>
+            ))}
+          </div>
         </div>
       </section>
 
-      <CTABand />
+      <ProcessTimeline eyebrow="Approach" title="How we deliver" compact />
+      <PartnerStrip />
     </>
   );
 }

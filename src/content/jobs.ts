@@ -9,7 +9,7 @@ export const jobs: Job[] = [
     location: "Hyderabad, India (Hybrid)",
     type: "full-time",
     description:
-      "Design and build scalable data pipelines on Oracle Cloud and Databricks. Work with cutting-edge lakehouse architectures to deliver real-time analytics for enterprise clients.",
+      "Build data pipelines on Oracle Cloud and Databricks for real-time analytics.",
     requirements: [
       "5+ years in data engineering (Spark, Python, SQL)",
       "Experience with Oracle Cloud Infrastructure or Databricks",
@@ -27,11 +27,11 @@ export const jobs: Job[] = [
     location: "Mumbai, India (Hybrid)",
     type: "full-time",
     description:
-      "Partner with enterprise clients to translate business challenges into data-driven solutions. Lead analytics engagements across supply chain, manufacturing, and utilities.",
+      "Help clients use analytics to solve problems in supply chains, manufacturing, and utilities.",
     requirements: [
       "3+ years in analytics consulting or business intelligence",
       "Proficiency in SQL, Power BI, or Tableau",
-      "Experience in manufacturing, pharma, or utilities domain",
+      "Experience in manufacturing, utilities, or retail and consumer goods",
       "Strong storytelling and presentation skills",
       "MBA or equivalent preferred",
     ],
@@ -45,7 +45,7 @@ export const jobs: Job[] = [
     location: "Remote, India",
     type: "full-time",
     description:
-      "Lead cloud migration and modernisation engagements. Design hybrid and multi-cloud architectures on Oracle Cloud and Databricks for enterprise data platforms.",
+      "Lead migrations and design hybrid and multi-cloud data platforms on Oracle Cloud and Databricks.",
     requirements: [
       "7+ years in cloud architecture (OCI, AWS, or Azure)",
       "Oracle Cloud certifications preferred",

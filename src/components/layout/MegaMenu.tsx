@@ -2,137 +2,8 @@
 
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
-import { 
-  BarChart3,
-  Database,
-  Network,
-  Cpu,
-  Truck, 
-  CloudUpload, 
-  Zap, 
-  Factory, 
-  FlaskConical, 
-  ShoppingCart, 
-  Server, 
-  Flame, 
-  ArrowRight,
-  Users,
-  BookOpen,
-  Briefcase,
-  Newspaper,
-  Building2,
-  Mail
-} from "lucide-react";
-
-interface MenuItem {
-  title: string;
-  description: string;
-  href: string;
-  icon: typeof BarChart3;
-}
-
-const menuData: Record<string, MenuItem[]> = {
-  Company: [
-    {
-      title: "Who We Are",
-      description: "Our mission, values and the team behind Flytics",
-      href: "/about#who-we-are",
-      icon: Building2,
-    },
-    {
-      title: "Our Story",
-      description: "How Flytics grew from analytics idea to cloud data partner",
-      href: "/about#story",
-      icon: BookOpen,
-    },
-    {
-      title: "Leadership",
-      description: "Meet the people guiding our practice",
-      href: "/leadership",
-      icon: Users,
-    },
-    {
-      title: "Careers",
-      description: "Open roles and how to apply",
-      href: "/careers",
-      icon: Briefcase,
-    },
-    {
-      title: "Contact",
-      description: "Request an assessment or talk to an expert",
-      href: "/contact",
-      icon: Mail,
-    },
-  ],
-  Services: [
-    {
-      title: "Data Engineering",
-      description: "Stable data pipelines on Databricks Delta Lake and Oracle Cloud",
-      href: "/solutions/data-engineering",
-      icon: Database,
-    },
-    {
-      title: "Analytics & Business Intelligence",
-      description: "Visual clarity for complex systems",
-      href: "/solutions/analytics-business-intelligence",
-      icon: BarChart3,
-    },
-    {
-      title: "Data Integration",
-      description: "Unified operational records across ERP, CRM and databases",
-      href: "/solutions/data-integration",
-      icon: Network,
-    },
-    {
-      title: "Machine Learning & AI",
-      description: "Predictive models for routine operations",
-      href: "/solutions/machine-learning-ai",
-      icon: Cpu,
-    },
-  ],
-  Platforms: [
-    {
-      title: "Oracle Ecosystem",
-      description: "OCI, Autonomous DB, ODI, OAC, GoldenGate & EPM Cloud",
-      href: "/platforms/oracle",
-      icon: Server,
-    },
-    {
-      title: "Databricks Lakehouse",
-      description: "Delta Lake, Unity Catalog, MLflow & Spark streaming",
-      href: "/platforms/databricks",
-      icon: Flame,
-    },
-  ],
-  Industries: [
-    {
-      title: "Manufacturing",
-      description: "Smart factory telemetry, OEE tracking & predictive maintenance",
-      href: "/industries/manufacturing",
-      icon: Factory,
-    },
-    {
-      title: "Pharma & Life Sciences",
-      description: "Clinical data harmonization, 21 CFR Part 11 & RWE",
-      href: "/industries/pharma",
-      icon: FlaskConical,
-    },
-    {
-      title: "Utilities",
-      description: "Smart meter pipelines, outage prediction & grid balancing",
-      href: "/industries/utilities",
-      icon: Zap,
-    },
-    {
-      title: "Retail & CPG",
-      description: "Omnichannel analytics, inventory reduction & dynamic pricing",
-      href: "/industries/retail-cpg",
-      icon: ShoppingCart,
-    },
-  ],
-};
-
-const categoryHref: Record<string, string> = { Company: "/about", Services: "/solutions" };
+import { ArrowRight } from "lucide-react";
+import { navigation } from "./navigation";
 
 interface MegaMenuProps {
   /** hovered top-level item, or null when closed */
@@ -145,11 +16,12 @@ interface MegaMenuProps {
  * so it can never overflow the screen, and cross-fades between categories.
  */
 export default function MegaMenu({ category, onClose }: MegaMenuProps) {
-  const items = category ? menuData[category] : undefined;
+  const overview = navigation.find((item) => item.name === category);
+  const items = overview?.subItems;
 
   return (
     <AnimatePresence>
-      {category && items && (
+      {category && items && overview && (
         <motion.div
           key="mega"
           initial={{ opacity: 0, y: 10 }}
@@ -173,14 +45,16 @@ export default function MegaMenu({ category, onClose }: MegaMenuProps) {
                     <span className="h-px w-6 bg-[#F99F33]" />
                     {category}
                   </p>
-                  <Link
-                    href={categoryHref[category] ?? "/" + category.toLowerCase()}
-                    onClick={onClose}
-                    className="link-underline mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#0B1F3A] hover:!text-[#0B1F3A]"
-                  >
-                    {category === "Company" ? "About Flytics" : "Explore all " + category}
-                    <ArrowRight className="h-3.5 w-3.5 text-[#F99F33]" />
-                  </Link>
+                  {overview.overviewLabel && (
+                    <Link
+                      href={overview.href}
+                      onClick={onClose}
+                      className="link-underline mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#0B1F3A] hover:!text-[#0B1F3A]"
+                    >
+                      {overview.overviewLabel}
+                      <ArrowRight className="h-3.5 w-3.5 text-[#F99F33]" />
+                    </Link>
+                  )}
                 </div>
 
                 <ul className="grid gap-x-8 sm:grid-cols-2 lg:col-span-9">

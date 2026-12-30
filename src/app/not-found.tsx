@@ -1,10 +1,11 @@
-import Link from "next/link";
 import Button from "@/components/ui/Button";
+import PageHeroBackground from "@/components/ui/PageHeroBackground";
 import { Sparkles, ArrowLeft } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="min-h-[80vh] flex items-center justify-center pt-24 pb-20 bg-gradient-to-br from-[#0B1F3A] via-[#1B3F6B] to-[#2F6199] text-white">
+    <div className="relative isolate flex items-center justify-center overflow-hidden pt-36 pb-16 text-white lg:pt-44 lg:pb-24">
+      <PageHeroBackground />
       <div className="mx-auto max-w-[600px] px-4 text-center">
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 text-[#F99F33] backdrop-blur-md">
           <Sparkles className="h-8 w-8" />
@@ -14,7 +15,7 @@ export default function NotFound() {
           404
         </p>
 
-        <h1 className="mt-4 font-[family-name:var(--font-sora)] text-3xl font-bold">
+        <h1 className="mt-4 font-[family-name:var(--font-sora)] text-3xl font-bold text-white">
           Data Route Not Found
         </h1>
 
