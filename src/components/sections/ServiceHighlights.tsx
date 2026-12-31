@@ -2,7 +2,7 @@ import { FileCode, ShieldAlert } from "lucide-react";
 import FadeUp from "@/components/motion/FadeUp";
 import SectionHeader from "@/components/ui/SectionHeader";
 import OfferingCard from "@/components/sections/OfferingCard";
-import { serviceOfferings } from "@/content/solutions";
+import { solutionOfferings } from "@/content/solutions";
 
 export default function ServiceHighlights() {
   return (
@@ -15,7 +15,7 @@ export default function ServiceHighlights() {
         />
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2">
-          {serviceOfferings.map((offering, index) => (
+          {solutionOfferings.map((offering, index) => (
             <FadeUp key={offering.slug} delay={index * 0.08}>
               <OfferingCard offering={offering} icon={offering.icon === "ShieldAlert" ? ShieldAlert : FileCode} />
             </FadeUp>

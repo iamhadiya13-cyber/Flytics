@@ -1,5 +1,5 @@
 import { ChartNoAxesCombined, Cpu, Database, Network, type LucideIcon } from "lucide-react";
-import { solutionOfferings } from "@/content/solutions";
+import { serviceOfferings } from "@/content/solutions";
 import SectionHeader from "@/components/ui/SectionHeader";
 import FadeUp from "@/components/motion/FadeUp";
 import OfferingCard from "@/components/sections/OfferingCard";
@@ -16,7 +16,7 @@ export default function SolutionGrid() {
           description="End-to-end data services that turn your information into reliable insights, streamlined processes and sustainable growth."
         />
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {solutionOfferings.map((offering, index) => (
+          {serviceOfferings.map((offering, index) => (
             <FadeUp key={offering.slug} delay={index * 0.08}>
               <OfferingCard offering={offering} icon={icons[offering.icon] ?? Database} />
             </FadeUp>

@@ -3,9 +3,9 @@ import { notFound } from "next/navigation";
 import { solutions } from "@/content/solutions";
 // import Button from "@/components/ui/Button";
 import PageHero from "@/components/ui/PageHero";
-import SectionHeader from "@/components/ui/SectionHeader";
 import Accordion from "@/components/ui/Accordion";
 import FadeUp from "@/components/motion/FadeUp";
+import ContactCta from "@/components/layout/ContactCta";
 // import { ArrowRight } from "lucide-react";
 
 export async function generateStaticParams() {
@@ -21,7 +21,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const solution = solutions.find((s) => s.slug === slug);
-  if (!solution) return { title: "Solution Not Found" };
+  if (!solution) return { title: "Page Not Found" };
 
   return {
     title: `${solution.title} | ${solution.category}`,
@@ -42,11 +42,11 @@ export default async function SolutionDetailPage({
   return (
     <>
       <PageHero
-        eyebrow={isService ? solution.tagline ?? "Service" : solution.title}
-        title={isService ? solution.title : solution.tagline ?? solution.title}
+        eyebrow={isService ? solution.title : solution.tagline ?? "Solution"}
+        title={isService ? solution.tagline ?? solution.title : solution.title}
         description={solution.description}
         crumbs={[
-          { label: solution.category, href: isService ? "/services" : "/solutions" },
+          { label: isService ? "Services" : "Solutions", href: isService ? "/services" : "/solutions" },
           { label: solution.title },
         ]}
       >
@@ -82,26 +82,21 @@ export default async function SolutionDetailPage({
       </section>
       )}
 
-      {/* Capabilities */}
-      <section id="capabilities" className="bg-white py-20 lg:py-28">
+      <section id="capabilities" className="bg-white py-12 lg:py-16">
         <div className="mx-auto max-w-[1200px] px-4 md:px-8">
-          <SectionHeader
-            eyebrow={isService ? "What we deliver" : undefined}
-            title={isService ? solution.tagline ?? "What we deliver" : "What we deliver"}
-          />
           {solution.metric && (
-            <FadeUp className="mt-7 border-l-2 border-[#F99F33] py-1 pl-4">
+            <FadeUp className="mb-7 border-l-2 border-[#F99F33] py-1 pl-4">
               <p className="text-xl font-bold text-[#1B3F6B]">{solution.metric.value}</p>
               <p className="mt-1 text-base text-[#5B6B80]">{solution.metric.label}</p>
             </FadeUp>
           )}
-          <FadeUp className="mt-14">
+          <FadeUp>
             <Accordion
               defaultOpenId="capabilities"
               items={[
                 {
                   id: "capabilities",
-                  title: isService ? "What we deliver" : "Capabilities",
+                  title: "What we deliver",
                   summary: `${solution.features.length} deliverables`,
                   content: (
                     <ol className="border-t border-[#0B1F3A]/10">
@@ -124,6 +119,10 @@ export default async function SolutionDetailPage({
               ]}
             />
           </FadeUp>
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <p className="text-lg font-semibold text-[#0B1F3A]">{solution.contactPrompt}</p>
+            <ContactCta label="Let's Talk" />
+          </div>
         </div>
       </section>
 

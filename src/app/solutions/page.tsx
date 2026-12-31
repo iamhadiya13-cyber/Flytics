@@ -3,9 +3,16 @@ import { solutionOfferings } from "@/content/solutions";
 
 export const metadata = {
   title: "Solutions",
-  description: "We help businesses bring data together, automate how it moves between systems, and turn it into insights through interactive dashboards and AI.",
+  description: "Spot supply chain risks before they disrupt your business, and move legacy ETL workflows to the cloud faster with AI-powered tools.",
 };
 
 export default function SolutionsPage() {
-  return <OfferingDirectory {...metadata} offerings={solutionOfferings} />;
+  return (
+    <OfferingDirectory
+      {...metadata}
+      eyebrow="Our Solutions"
+      heading="Solving Business Challenges"
+      offerings={solutionOfferings}
+    />
+  );
 }

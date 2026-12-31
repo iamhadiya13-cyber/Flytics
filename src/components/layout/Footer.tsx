@@ -1,5 +1,6 @@
 import FooterLink from "./FooterLink";
-import { ArrowUpRight, Mail, MapPin } from "lucide-react";
+import ContactCta from "./ContactCta";
+import { Mail, MapPin } from "lucide-react";
 import LinkedinIcon from "@/components/ui/LinkedinIcon";
 import InstagramIcon from "@/components/ui/InstagramIcon";
 import { LogoPlate } from "@/components/ui/Logo";
@@ -9,8 +10,8 @@ import { businessEmail } from "@/content/contact";
 const footerLinks = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Solution", href: "/solutions" },
   { label: "Services", href: "/services" },
+  { label: "Solutions", href: "/solutions" },
   { label: "Contact Us", href: "/contact" },
 ];
 
@@ -70,13 +71,7 @@ export default function Footer() {
               >
                 <InstagramIcon className="h-4 w-4" />
               </a>
-              <FooterLink
-                href="/contact"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#F99F33] px-5 py-2.5 text-xs font-bold text-[#0B1F3A] transition-colors duration-300 hover:bg-[#E5871A]"
-              >
-                Have a Data Challenge? Let&apos;s talk.
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </FooterLink>
+              <ContactCta label="Have a Data Challenge? Let's talk." />
             </div>
           </div>
 

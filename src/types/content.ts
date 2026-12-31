@@ -15,9 +15,11 @@ export interface Solution {
   tagline?: string;
   description: string;
   homepageSummary?: string;
+  overview: { description?: string; linkLabel: string };
   icon: IconName;
   contactLabel: string;
-  features: { title: string; description: string }[];
+  contactPrompt: string;
+  features: { title: string; description: string; overviewTitle?: string }[];
   /** measured outcomes; leave empty until real figures exist */
   outcomes: string[];
   /** Performance figure shown on the detail page. */

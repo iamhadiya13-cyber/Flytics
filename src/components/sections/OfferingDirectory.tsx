@@ -6,17 +6,19 @@ import FadeUp from "@/components/motion/FadeUp";
 import { ArrowRight } from "lucide-react";
 
 interface OfferingDirectoryProps {
+  eyebrow: string;
+  heading: string;
   title: string;
   description: string;
   offerings: Solution[];
 }
 
-export default function OfferingDirectory({ title, description, offerings }: OfferingDirectoryProps) {
+export default function OfferingDirectory({ eyebrow, heading, title, description, offerings }: OfferingDirectoryProps) {
   return (
     <>
       <PageHero
-        eyebrow="Capabilities"
-        title={title}
+        eyebrow={eyebrow}
+        title={heading}
         description={description}
         crumbs={[{ label: title }]}
       />
@@ -34,7 +36,9 @@ export default function OfferingDirectory({ title, description, offerings }: Off
                 content: (
                   <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
                     <div className="lg:col-span-6">
-                      <p className="text-base leading-relaxed text-[#5B6B80]">{sol.description}</p>
+                      <p className="text-base leading-relaxed text-[#5B6B80]">
+                        {sol.overview.description ?? sol.description}
+                      </p>
                       {sol.outcomes.length > 0 && (
                         <ul className="mt-5 flex flex-wrap gap-2">
                           {sol.outcomes.slice(0, 2).map((o) => (
@@ -51,7 +55,7 @@ export default function OfferingDirectory({ title, description, offerings }: Off
                         href={`/solutions/${sol.slug}`}
                         className="group mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#2F6199] hover:text-[#F99F33]"
                       >
-                        Learn more about {sol.title}
+                        {sol.overview.linkLabel}
                         <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1.5" />
                       </Link>
                     </div>
@@ -66,7 +70,7 @@ export default function OfferingDirectory({ title, description, offerings }: Off
                             className="flex items-start gap-3 border-b border-[#0B1F3A]/10 py-3 text-sm text-[#0B1F3A]"
                           >
                             <span className="mt-2.5 h-px w-4 shrink-0 bg-[#F99F33]" />
-                            {feature.title}
+                            {feature.overviewTitle ?? feature.title}
                           </li>
                         ))}
                       </ul>

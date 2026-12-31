@@ -35,16 +35,16 @@ function offeringLink(offering: Solution): MenuItem {
 
 export const navigation: NavigationItem[] = [
   {
-    name: "Service",
-    href: "/solutions",
+    name: "Services",
+    href: "/services",
     overviewLabel: "Explore services",
-    subItems: solutionOfferings.map(offeringLink),
+    subItems: serviceOfferings.map(offeringLink),
   },
   {
-    name: "Solution",
-    href: "/services",
+    name: "Solutions",
+    href: "/solutions",
     overviewLabel: "Explore solutions",
-    subItems: serviceOfferings.map(offeringLink),
+    subItems: solutionOfferings.map(offeringLink),
   },
   {
     name: "Industries",
