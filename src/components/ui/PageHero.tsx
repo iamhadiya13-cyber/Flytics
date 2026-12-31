@@ -11,7 +11,7 @@ interface Crumb {
 
 interface PageHeroProps {
   eyebrow: string;
-  title: string;
+  title: ReactNode;
   description?: string;
   crumbs?: Crumb[];
   /** buttons / extra content under the description */

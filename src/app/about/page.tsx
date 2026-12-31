@@ -68,8 +68,8 @@ export default function AboutPage() {
               explore stock levels by product and location.
             </p>
           </div>
-          <Link href="/leadership" className="mt-6 inline-flex items-center gap-2 text-base font-bold text-[#2F6199] hover:text-[#1B3F6B]">
-            Meet our leadership
+          <Link href="/life-at-flytics" className="mt-6 inline-flex items-center gap-2 text-base font-bold text-[#2F6199] hover:text-[#1B3F6B]">
+            Explore Life@Flytics
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
           </Link>
         </div>

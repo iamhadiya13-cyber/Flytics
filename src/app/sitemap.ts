@@ -19,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/industries",
     "/about",
     "/careers",
-    "/leadership",
+    "/life-at-flytics",
     "/careers/apply",
     "/insights",
     "/contact",

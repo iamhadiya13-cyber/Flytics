@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   async redirects() {
     return [
+      { source: "/leadership", destination: "/life-at-flytics", permanent: true },
       { source: "/platforms/:path*", destination: "/partnerships", permanent: true },
       { source: "/work/pharma-cloud-data-migration", destination: "/case-studies", permanent: true },
       { source: "/work/:path*", destination: "/case-studies/:path*", permanent: true },
