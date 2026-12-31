@@ -6,6 +6,7 @@ import {
   MessagesSquare, PartyPopper, Presentation, Scale, Sparkles, Sprout, Trophy,
   UsersRound, Utensils, type LucideIcon,
 } from "lucide-react";
+import FadeUp from "@/components/motion/FadeUp";
 import Card from "@/components/ui/Card";
 import PageHero from "@/components/ui/PageHero";
 import SectionHeader from "@/components/ui/SectionHeader";
@@ -201,12 +202,18 @@ export default function LifeAtFlyticsPage() {
           title="A Workplace Where People Thrive"
           description="We believe a positive work environment helps people stay motivated, connected and confident in what they do."
         />
-        <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {wellbeing.map(({ icon: Icon, title, text }) => (
+        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {wellbeing.map(({ title, icon: Icon, text }, index) => (
             <li key={title}>
-              <Icon aria-hidden="true" className="size-7 text-[#2F6199]" />
-              <h3 className="mt-4 text-xl font-bold text-[#0B1F3A]">{title}</h3>
-              <p className="mt-3 leading-relaxed text-[#5B6B80]">{text}</p>
+              <FadeUp className="h-full" delay={index * 0.08}>
+                <Card className="flex h-full min-h-48 flex-col sm:min-h-52 lg:p-7" hover={false}>
+                  <span className="mb-5 inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E8F1FA] text-[#2F6199]">
+                    <Icon aria-hidden="true" className="h-6 w-6" />
+                  </span>
+                  <h3 className="text-xl leading-snug font-bold text-[#0B1F3A]">{title}</h3>
+                  <p className="mt-2 text-base leading-relaxed text-[#5B6B80]">{text}</p>
+                </Card>
+              </FadeUp>
             </li>
           ))}
         </ul>
