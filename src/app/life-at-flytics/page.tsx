@@ -1,8 +1,11 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import Image from "next/image";
-import { ArrowRight, Coffee, GraduationCap, MessagesSquare, PartyPopper, Sparkles, Trophy, UsersRound, Utensils, type LucideIcon } from "lucide-react";
-import Button from "@/components/ui/Button";
+import {
+  BookOpen, Coffee, Cpu, FlaskConical, GraduationCap, HandHeart, Handshake,
+  MessagesSquare, PartyPopper, Presentation, Scale, Sparkles, Sprout, Trophy,
+  UsersRound, Utensils, type LucideIcon,
+} from "lucide-react";
 import Card from "@/components/ui/Card";
 import PageHero from "@/components/ui/PageHero";
 import SectionHeader from "@/components/ui/SectionHeader";
@@ -29,6 +32,20 @@ const culture = [
     title: "Get to know your colleagues",
     text: "A conversation over coffee can introduce you to someone from another team. Shared interests often turn those introductions into lasting friendships.",
   },
+];
+
+const learning = [
+  { icon: Presentation, title: "Knowledge Sharing", text: "Walk colleagues through a project and share what worked, what didn’t and why." },
+  { icon: Cpu, title: "Technology Exploration", text: "Try new cloud and AI tools to see where they can improve the way we work with data." },
+  { icon: BookOpen, title: "Skill Development", text: "Build technical skills and practise explaining complex findings to business teams." },
+  { icon: FlaskConical, title: "Practical Learning", text: "Test a new idea on a real business problem and use the results to refine it." },
+];
+
+const wellbeing = [
+  { icon: Scale, title: "Work-Life Balance", text: "Plan work together with respect for each other’s time outside the office." },
+  { icon: Handshake, title: "Mutual Respect", text: "Listen to different perspectives and give thoughtful feedback." },
+  { icon: Sprout, title: "Personal Growth", text: "Make space for individual goals and recognise progress along the way." },
+  { icon: HandHeart, title: "Supportive Environment", text: "Check in with colleagues and offer a hand when workloads get heavy." },
 ];
 
 const moments = [
@@ -126,6 +143,24 @@ export default function LifeAtFlyticsPage() {
         </div>
       </section>
       <section className="mx-auto max-w-[1200px] px-4 py-16 md:px-8 lg:py-20">
+        <SectionHeader
+          eyebrow="Learning & Innovation"
+          title="Learning Today. Building Tomorrow."
+          description="At Flytics, learning is part of everyday work. We encourage curiosity, knowledge sharing and exploring new possibilities in data, cloud and artificial intelligence."
+        />
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {learning.map(({ icon: Icon, title, text }) => (
+            <Card key={title} hover={false}>
+              <span className="grid size-12 place-items-center rounded-xl bg-[#E8F1FA] text-[#2F6199]">
+                <Icon aria-hidden="true" />
+              </span>
+              <h3 className="mt-5 text-xl font-bold text-[#0B1F3A]">{title}</h3>
+              <p className="mt-3 leading-relaxed text-[#5B6B80]">{text}</p>
+            </Card>
+          ))}
+        </div>
+      </section>
+      <section className="mx-auto max-w-[1200px] border-t border-[#E3ECF5] px-4 py-16 md:px-8 lg:py-20">
         <SectionHeader eyebrow="Team celebrations" title="Moments that bring us together" />
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {moments.map(({ photo, icon, title, text }) => (
@@ -160,11 +195,21 @@ export default function LifeAtFlyticsPage() {
           </ul>
         </div>
       </section>
-      <section className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-6 px-4 py-14 md:px-8">
-        <SectionHeader eyebrow="Careers" title="Join the Flytics team" />
-        <Button href="/careers#roles" size="lg">
-          Explore open roles <ArrowRight aria-hidden="true" className="size-4" />
-        </Button>
+      <section className="mx-auto max-w-[1200px] px-4 py-16 md:px-8 lg:py-20">
+        <SectionHeader
+          eyebrow="Employee Wellbeing"
+          title="A Workplace Where People Thrive"
+          description="We believe a positive work environment helps people stay motivated, connected and confident in what they do."
+        />
+        <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {wellbeing.map(({ icon: Icon, title, text }) => (
+            <li key={title}>
+              <Icon aria-hidden="true" className="size-7 text-[#2F6199]" />
+              <h3 className="mt-4 text-xl font-bold text-[#0B1F3A]">{title}</h3>
+              <p className="mt-3 leading-relaxed text-[#5B6B80]">{text}</p>
+            </li>
+          ))}
+        </ul>
       </section>
     </>
   );
