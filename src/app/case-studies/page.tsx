@@ -8,9 +8,10 @@ import { ArrowRight } from "lucide-react";
 export const metadata: Metadata = {
   title: "Case Studies | Flytics",
   description: "See how teams improved reporting, connected data sources, and modernized their data platforms.",
+  alternates: { canonical: "/case-studies" },
 };
 
-export default function WorkPage() {
+export default function CaseStudiesPage() {
   return (
     <>
       <PageHero
@@ -26,7 +27,7 @@ export default function WorkPage() {
             {caseStudies.map((project) => (
               <Link
                 key={project.slug}
-                href={`/work/${project.slug}`}
+                href={`/case-studies/${project.slug}`}
                 className="group flex flex-col gap-4 rounded-2xl border border-[#E3ECF5] p-6 shadow-sm hover:border-[#72A6D9]"
               >
                 <p className="text-base font-semibold text-[#2F6199]">{project.industry}</p>

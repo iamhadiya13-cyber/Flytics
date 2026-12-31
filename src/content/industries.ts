@@ -14,7 +14,7 @@ export const industries: Industry[] = [
     ],
   },
   {
-    slug: "retail-cpg",
+    slug: "retail-fmcg",
     title: "Retail & FMCG",
     icon: "ShoppingCart",
     description: "Connect inventory, shipment and sales data to reduce stockouts and deliver on time.",
@@ -38,7 +38,7 @@ export const industries: Industry[] = [
     ],
   },
   {
-    slug: "hospitality-real-estate",
+    slug: "hospitality",
     title: "Hospitality",
     icon: "Building2",
     description: "Unify reservation, property and finance data to track occupancy and grow revenue.",

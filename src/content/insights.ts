@@ -81,7 +81,7 @@ export const allInsights: Article[] = [
   },
   {
     id: "inventory-freshness",
-    slug: "real-time-supply-chain-analytics-lakehouse",
+    slug: "inventory-refresh-schedule",
     category: "Supply chain",
     title: "Choosing a refresh schedule for inventory data",
     excerpt: "The right refresh interval depends on how quickly teams can act on a change.",
@@ -92,7 +92,7 @@ export const allInsights: Article[] = [
   },
   {
     id: "meter-analysis",
-    slug: "utility-grid-smart-meter-modernisation",
+    slug: "smart-meter-readings",
     category: "Data engineering",
     title: "Interpreting changes in smart meter readings",
     excerpt: "Before treating a change in demand as a warning, check the quality and timing of the readings.",

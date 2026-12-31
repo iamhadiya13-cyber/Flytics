@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getOfferingPath } from "@/content/solutions";
 import type { Solution } from "@/types/content";
 import PageHero from "@/components/ui/PageHero";
 import Accordion from "@/components/ui/Accordion";
@@ -52,7 +53,7 @@ export default function OfferingDirectory({ eyebrow, heading, title, description
                         </ul>
                       )}
                       <Link
-                        href={`/solutions/${sol.slug}`}
+                        href={getOfferingPath(sol)}
                         className="group mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#2F6199] hover:text-[#F99F33]"
                       >
                         {sol.overview.linkLabel}

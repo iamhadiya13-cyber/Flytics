@@ -122,7 +122,7 @@ export const solutions: Solution[] = [
   {
     id: "machine-learning-ai",
     category: "Service",
-    slug: "machine-learning-ai",
+    slug: "artificial-intelligence-machine-learning",
     title: "Artificial Intelligence & Machine Learning",
     tagline: "AI That Works in Your Daily Business",
     homepageSummary: "Forecast demand, detect fraud and automate routine tasks with AI.",
@@ -240,3 +240,7 @@ export const solutions: Solution[] = [
 
 export const solutionOfferings = solutions.filter((offering) => offering.category === "Solution");
 export const serviceOfferings = solutions.filter((offering) => offering.category === "Service");
+
+export function getOfferingPath({ category, slug }: Pick<Solution, "category" | "slug">) {
+  return `/${category === "Service" ? "services" : "solutions"}/${slug}`;
+}

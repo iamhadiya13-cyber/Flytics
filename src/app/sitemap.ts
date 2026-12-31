@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { solutions } from "@/content/solutions";
+import { getOfferingPath, solutions } from "@/content/solutions";
 import { industries } from "@/content/industries";
 import { caseStudies } from "@/content/case-studies";
 import { allInsights as insights } from "@/content/insights";
@@ -14,8 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/solutions",
     "/services",
-    "/platforms",
-    "/work",
+    "/partnerships",
+    "/case-studies",
     "/industries",
     "/about",
     "/careers",
@@ -32,9 +32,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route === "" ? 1.0 : route.startsWith("/solutions") || route === "/contact" ? 0.9 : 0.8,
   }));
 
-  // Dynamic solutions
-  const solutionRoutes = solutions.map((sol) => ({
-    url: `${baseUrl}/solutions/${sol.slug}`,
+  // Dynamic services and solutions
+  const offeringRoutes = solutions.map((offering) => ({
+    url: `${baseUrl}${getOfferingPath(offering)}`,
     lastModified: staticDate,
     changeFrequency: "monthly" as const,
     priority: 0.8,
@@ -50,7 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Dynamic case studies
   const caseRoutes = caseStudies.map((cs) => ({
-    url: `${baseUrl}/work/${cs.slug}`,
+    url: `${baseUrl}/case-studies/${cs.slug}`,
     lastModified: staticDate,
     changeFrequency: "monthly" as const,
     priority: 0.75,
@@ -66,7 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticRoutes,
-    ...solutionRoutes,
+    ...offeringRoutes,
     ...industryRoutes,
     ...caseRoutes,
     ...insightRoutes,

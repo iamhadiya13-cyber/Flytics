@@ -66,12 +66,12 @@ export default function CaseStudyCard() {
             </ul>
 
             <div className="mt-10 flex flex-wrap gap-4">
-              <Button href={`/work/${featured.slug}`} variant="primary" size="md" className="font-bold">
+              <Button href={`/case-studies/${featured.slug}`} variant="primary" size="md" className="font-bold">
                 Read the full case study
                 <ArrowRight className="h-4 w-4" />
               </Button>
               <Button
-                href="/work"
+                href="/case-studies"
                 variant="ghost"
                 size="md"
                 className="border-white/30 text-white hover:bg-white/10"

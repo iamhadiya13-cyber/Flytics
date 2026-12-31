@@ -26,6 +26,7 @@ export async function generateMetadata({
   return {
     title: `${ind.title} Data Solutions | Flytics`,
     description: ind.description,
+    alternates: { canonical: `/industries/${ind.slug}` },
   };
 }
 
@@ -87,7 +88,7 @@ export default async function IndustryDetailPage({
           />
           {relatedCase && (
             <div className="mt-12">
-              <Button href={`/work/${relatedCase.slug}`} variant="primary" size="md">
+              <Button href={`/case-studies/${relatedCase.slug}`} variant="primary" size="md">
                 Read the case study
                 <ArrowRight className="h-4 w-4" />
               </Button>

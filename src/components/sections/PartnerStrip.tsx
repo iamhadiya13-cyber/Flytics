@@ -15,7 +15,7 @@ export default function PartnerStrip() {
         />
         <div className="mt-10 grid grid-cols-3 items-center gap-5 sm:gap-10">
           {getPartners().map((partner) => (
-            <Link key={partner.id} href="/platforms" className="mx-auto flex w-full max-w-[180px] justify-center">
+            <Link key={partner.id} href="/partnerships" className="mx-auto flex w-full max-w-[180px] justify-center">
               {partner.logo ? (
                 <Image
                   src={partner.logo}

@@ -26,6 +26,7 @@ export async function generateMetadata({
   return {
     title: `${project.title} | Flytics Case Study`,
     description: project.challenge,
+    alternates: { canonical: `/case-studies/${project.slug}` },
   };
 }
 
@@ -46,7 +47,7 @@ export default async function CaseStudyDetailPage({
       <PageHero
         eyebrow={`${project.industry}`}
         title={project.title}
-        crumbs={[{ label: "Work", href: "/work" }, { label: project.industry }]}
+        crumbs={[{ label: "Case Studies", href: "/case-studies" }, { label: project.industry }]}
       />
 
       {/* Problem / Approach / Results as accordion rows */}
@@ -110,11 +111,11 @@ export default async function CaseStudyDetailPage({
       {/* Next project */}
       <section className="border-t border-[#0B1F3A]/15 bg-white py-12">
         <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-6 px-4 md:px-8 sm:flex-row sm:items-center">
-          <Link href="/work" className="link-underline text-sm font-semibold text-[#5B6B80] hover:text-[#0B1F3A]">
+          <Link href="/case-studies" className="link-underline text-sm font-semibold text-[#5B6B80] hover:text-[#0B1F3A]">
             &larr; Back to all case studies
           </Link>
           <Link
-            href={`/work/${nextProject.slug}`}
+            href={`/case-studies/${nextProject.slug}`}
             className="group inline-flex items-center gap-3 font-[family-name:var(--font-sora)] text-lg font-bold text-[#2F6199] hover:text-[#F99F33]"
           >
             Next: {nextProject.title}

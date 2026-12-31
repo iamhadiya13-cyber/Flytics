@@ -23,7 +23,7 @@ export default function SuccessStories() {
             </p>
           </div>
           <Link
-            href="/work"
+            href="/case-studies"
             className="group mt-10 inline-flex items-center gap-2 text-sm font-bold text-[#2F6199] transition-colors hover:text-[#F99F33]"
           >
             View case studies

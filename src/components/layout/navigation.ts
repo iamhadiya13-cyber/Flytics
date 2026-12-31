@@ -3,7 +3,7 @@ import {
   CalendarDays, Landmark, Network, Newspaper, ShieldAlert, ShoppingCart, Users, Zap, type LucideIcon,
 } from "lucide-react";
 import { industries } from "@/content/industries";
-import { serviceOfferings, solutionOfferings } from "@/content/solutions";
+import { getOfferingPath, serviceOfferings, solutionOfferings } from "@/content/solutions";
 import type { Solution } from "@/types/content";
 
 interface MenuItem {
@@ -27,7 +27,7 @@ const icons: Record<string, LucideIcon> = {
 function offeringLink(offering: Solution): MenuItem {
   return {
     title: offering.title,
-    href: `/solutions/${offering.slug}`,
+    href: getOfferingPath(offering),
     description: offering.tagline ?? offering.description,
     icon: icons[offering.icon],
   };
@@ -61,11 +61,11 @@ export const navigation: NavigationItem[] = [
     name: "Insights",
     href: "/insights",
     subItems: [
-      { title: "Case Studies", href: "/work", description: "Client challenges, solutions and results", icon: BookOpen },
+      { title: "Case Studies", href: "/case-studies", description: "Client challenges, solutions and results", icon: BookOpen },
       { title: "Insights", href: "/insights", description: "Articles on data engineering, analytics and AI", icon: Newspaper },
     ],
   },
-  { name: "Partnerships", href: "/platforms" },
+  { name: "Partnerships", href: "/partnerships" },
   {
     name: "About",
     href: "/about",

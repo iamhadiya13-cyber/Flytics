@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { ArrowRight, type LucideIcon } from "lucide-react";
 import Card from "@/components/ui/Card";
+import { getOfferingPath } from "@/content/solutions";
 import type { Solution } from "@/types/content";
 
 export default function OfferingCard({ offering, icon: Icon }: { offering: Solution; icon: LucideIcon }) {
-  const { title, slug, homepageSummary, description } = offering;
+  const { title, homepageSummary, description } = offering;
 
   return (
     <Card className="flex h-full flex-col">
@@ -14,7 +15,7 @@ export default function OfferingCard({ offering, icon: Icon }: { offering: Solut
       <h3 className="text-xl leading-snug font-bold text-[#0B1F3A]">{title}</h3>
       <p className="mt-2 mb-5 text-base leading-relaxed text-[#5B6B80]">{homepageSummary ?? description}</p>
       <Link
-        href={`/solutions/${slug}`}
+        href={getOfferingPath(offering)}
         aria-label={`Learn more about ${title}`}
         className="group mt-auto inline-flex w-fit items-center gap-2 text-sm font-bold text-[#2F6199] hover:text-[#1B3F6B]"
       >
