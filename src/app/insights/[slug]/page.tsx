@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { allInsights as insights } from "@/content/insights";
+import { insights } from "@/content/insights";
 import Button from "@/components/ui/Button";
 import PageHero from "@/components/ui/PageHero";
 

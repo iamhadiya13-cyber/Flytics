@@ -78,6 +78,16 @@ export interface TeamMember {
 
 /** Industry vertical */
 export interface Industry {
+  profile?: {
+    tagline: string;
+    headline: string;
+    introduction: string;
+    challenges: {
+      icon: "Unplug" | "FileDiff" | "Clock" | "Keyboard";
+      challenge: string;
+      impact: string;
+    }[];
+  };
   slug: string;
   title: string;
   description: string;

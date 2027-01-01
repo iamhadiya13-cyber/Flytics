@@ -1,104 +1,130 @@
-import type { Article } from "@/types/content";
+﻿import type { Article } from "@/types/content";
 
 export const insights: Article[] = [
   {
     id: "migration-accuracy",
     slug: "migration-accuracy",
-    title: "How to check data accuracy during a database migration",
+    title: "How to validate a database migration beyond row counts",
     category: "Data migration",
-    excerpt: "A matching record count tells you how much data moved. It cannot tell you whether the records still mean the same thing.",
+    excerpt: "Matching row counts gives you a starting point. Validate business rules, relationships and reports before switching users to the new database.",
     sections: [
       {
-        title: "Agree on what must match",
-        description: "Before moving data, ask report owners which totals and business rules matter. For an orders table, compare the number of open orders and their total value by month. Save the results alongside the cutoff time so both systems cover the same period.",
+        title: "Choose checks that reflect the business",
+        description: "Capture a source snapshot with a clear cutoff. Compare record counts, unique keys and totals by period and status. A correct grand total can hide records assigned to the wrong account or reporting period.",
       },
       {
-        title: "Check the records behind the totals",
-        description: "Compare unique identifiers, missing values and duplicate keys. When combining sources, check whether different systems reuse the same identifiers. Two orders with the same number may belong to different accounts and need separate records.",
+        title: "Check how records fit together",
+        description: "Look for duplicate identifiers, unmatched parent records and values that changed during conversion. When consolidating regional schemas, trace sample records back to the original system to confirm that reused keys remain distinct.",
       },
       {
-        title: "Test a business decision",
-        description: "Run a familiar report in both systems. If an order appears as open in one and closed in the other, trace it back to the status mapping. Record the discrepancy, correct the rule and repeat the checks before switching users to the new system.",
+        title: "Rehearse with real reporting workflows",
+        description: "Run a handful of familiar reports against both systems and trace discrepancies back to the source. Agree on how to handle exceptions and rerun the checks after corrections before switching report connections.",
       },
     ],
   },
   {
     id: "earlier-supply-chain-reports",
     slug: "earlier-supply-chain-reports",
-    title: "How to get supply chain reports ready earlier in the day",
+    title: "How to get inventory reports ready earlier in the day",
     category: "Supply chain",
-    excerpt: "Start with the time a team needs to act, then work backward to find which data loads delay its report.",
+    excerpt: "Start with the time teams make purchasing or allocation decisions, then trace the data jobs that determine when the report is ready.",
     sections: [
       {
-        title: "Find the decision deadline",
-        description: "Ask purchasing teams when they place orders and which figures they need at that point. A report on stock shortages may need to arrive earlier than a monthly sales summary. Give each report a deadline based on its use.",
+        title: "Set a deadline for each decision",
+        description: "Ask buyers and warehouse teams when they need stock, open order and inbound shipment data. Use those decision times to set report deadlines and agree how recent each source needs to be.",
       },
       {
-        title: "Trace the longest chain of tasks",
-        description: "Compare task start and finish times across several runs. A slow task matters most when the report waits for it. If an inventory job repeatedly reads old transactions, test whether loading only changed records would reduce the wait.",
+        title: "Find the jobs that delay publication",
+        description: "Record when each job starts, how long it runs and which steps depend on it. Focus on the tasks that actually hold the report back. Test incremental loads for large tables and consider summary tables for reports that repeatedly calculate the same totals.",
       },
       {
-        title: "Check freshness as well as speed",
-        description: "Compare stock totals against the source and test a late correction before changing the schedule. Show the last successful refresh time on the report so readers can tell whether it includes the latest transactions.",
+        title: "Validate the faster run",
+        description: "Compare report totals at the same cutoff before and after tuning. Test a late inventory adjustment and confirm that rerunning a job does not duplicate records. Show the last successful refresh time so readers know what the report includes.",
       },
     ],
   },
   {
     id: "shared-data-warehouse",
     slug: "shared-data-warehouse",
-    title: "How to combine business systems in one data warehouse",
+    title: "How to combine ERP and CRM data in one warehouse",
     category: "Data engineering",
-    excerpt: "A shared warehouse helps teams compare information across systems when they agree on how to match records and measure activity.",
+    excerpt: "Agree on how customers, orders and sales opportunities relate before combining records from operational and sales systems.",
     sections: [
       {
-        title: "Start with one question",
-        description: "Consider a team comparing planned spending with actual purchases. The plan may contain monthly totals while purchase records describe individual transactions. Choose a common reporting period and level of detail before joining the data.",
+        title: "Start with a reporting question",
+        description: "Choose a view your teams need, such as orders and invoiced revenue by account. Agree on which system owns each measure and its level of detail before connecting it to individual sales opportunities.",
       },
       {
-        title: "Map shared identifiers",
-        description: "A department may have different codes in planning and accounting systems. Keep a mapping with an owner and effective dates. Flag unmatched codes for review so missing departments do not quietly disappear from reports.",
+        title: "Map identifiers and keep exceptions visible",
+        description: "Create a mapping between CRM accounts and ERP customer records. Allow for parent accounts with multiple billing entities. Put unmatched records in an exception list so teams can resolve them without dropping sales or invoices from the totals.",
       },
       {
-        title: "Keep the original records",
-        description: "Retain source values and load timestamps alongside the transformed data. When a mapping changes, teams can reproduce an earlier report and rerun the affected records. Check totals against both source systems before publishing the comparison.",
+        title: "Automate and reconcile each refresh",
+        description: "Load new and changed records on an agreed schedule, keeping source identifiers and timestamps. Reconcile invoices to the ERP and pipeline figures to the CRM. Give report owners a clear place to check failures or request a correction.",
       },
     ],
   },
-];
-
-export const allInsights: Article[] = [
-  ...insights,
   {
-    id: "migration-planning",
-    slug: "oracle-to-databricks-migration-blueprint",
+    id: "reporting-through-source-changes",
+    slug: "reporting-through-source-changes",
+    title: "How to keep reports working when you replace a source system",
     category: "Data migration",
-    title: "Planning a move from Oracle to Databricks",
-    excerpt: "Start with a reporting workload whose results you can compare across platforms.",
+    excerpt: "Use the existing reports to define what the new source must supply and test the full data flow before cutover.",
     sections: [
-      { title: "Choose a pilot", description: "List the source tables, scheduled jobs and reports that depend on them. Choose a report with a clear owner and a predictable refresh schedule so you can test the whole workflow." },
-      { title: "Compare outputs", description: "Run both versions against the same source snapshot. Check totals, date handling and access permissions before changing the report connection." },
+      {
+        title: "List the reports that depend on the source",
+        description: "Identify the key dashboards, exports and scheduled reports. For each, record where its fields come from, how it handles missing values, and when it needs a refresh.",
+      },
+      {
+        title: "Map business meaning across systems",
+        description: "Check whether statuses, dates and identifiers mean the same thing in both systems. For example, decide which new status corresponds to an open order. Preserve the reporting fields teams already use when the definitions still apply.",
+      },
+      {
+        title: "Compare outputs before switching feeds",
+        description: "Run both feeds for a comparable period. Compare totals, check individual orders, and test cancellations and returns. Agree on acceptable differences with report owners and keep a way to return to the previous feed if checks fail.",
+      },
     ],
   },
   {
-    id: "inventory-freshness",
-    slug: "inventory-refresh-schedule",
-    category: "Supply chain",
-    title: "Choosing a refresh schedule for inventory data",
-    excerpt: "The right refresh interval depends on how quickly teams can act on a change.",
-    sections: [
-      { title: "Identify time-sensitive decisions", description: "A warehouse team allocating stock to open orders may need updates throughout the day. A purchasing team reviewing weekly trends may only need a daily snapshot." },
-      { title: "Account for late updates", description: "Test how the report handles a delayed shipment confirmation. Keep the event time separate from the arrival time so a late update changes the correct reporting period." },
-    ],
-  },
-  {
-    id: "meter-analysis",
-    slug: "smart-meter-readings",
+    id: "overnight-pipeline-failures",
+    slug: "overnight-pipeline-failures",
+    title: "How to diagnose recurring failures in overnight data pipelines",
     category: "Data engineering",
-    title: "Interpreting changes in smart meter readings",
-    excerpt: "Before treating a change in demand as a warning, check the quality and timing of the readings.",
+    excerpt: "Compare failed runs with successful ones to see whether the bottleneck is in the data, job dependencies or shared infrastructure.",
     sections: [
-      { title: "Check for missing readings", description: "A gap in readings can reflect a communication failure. Flag missing intervals separately from zero consumption and compare nearby meters before drawing conclusions." },
-      { title: "Compare similar periods", description: "Compare demand with the same time of day on comparable days. Review weather and scheduled maintenance alongside unusual readings to help operators decide what to investigate." },
+      {
+        title: "Trace failures across the schedule",
+        description: "Start with the first failed task and note which jobs ran alongside it. Compare run times, resource use and error messages with successful runs to spot contention or inputs that regularly arrive late.",
+      },
+      {
+        title: "Test one change at a time",
+        description: "Stagger competing jobs when they overload the same resource. If a slow load scans a large amount of unchanged history, test a smaller read or an incremental load. Measure the effect on the whole schedule.",
+      },
+      {
+        title: "Make retries safe and visible",
+        description: "Use a run identifier or a checkpoint to distinguish partially loaded data from completed work. Test that a retry leaves one correct set of records. Alert the team when a missed run makes a report stale.",
+      },
+    ],
+  },
+  {
+    id: "finance-kpi-validation",
+    slug: "finance-kpi-validation",
+    title: "How to verify finance KPIs before a reporting go-live",
+    category: "Data engineering",
+    excerpt: "Write down each KPI definition and reconcile a few reporting periods before promoting a finance dashboard.",
+    sections: [
+      {
+        title: "Record the rules behind each number",
+        description: "Agree with finance on which accounts, posting dates and statuses count toward each measure. Confirm how the dashboard should handle currency, reversals and late adjustments.",
+      },
+      {
+        title: "Reconcile at more than one level",
+        description: "Compare dashboard totals with the approved source by period and business unit. Then trace a sample of individual transactions through the model so unrelated differences cannot cancel each other out.",
+      },
+      {
+        title: "Keep the checks after launch",
+        description: "Document accepted exceptions and have a finance owner sign off on the definitions. Keep reconciliation checks in the refresh process so rule changes and new data sources can be reviewed before they affect published figures.",
+      },
     ],
   },
 ];

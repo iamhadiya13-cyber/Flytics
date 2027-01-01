@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getOfferingPath, solutions } from "@/content/solutions";
 import { industries } from "@/content/industries";
 import { caseStudies } from "@/content/case-studies";
-import { allInsights as insights } from "@/content/insights";
+import { insights } from "@/content/insights";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://flytics.com";
@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/case-studies",
     "/industries",
     "/about",
+    "/about/our-journey",
     "/careers",
     "/life-at-flytics",
     "/careers/apply",

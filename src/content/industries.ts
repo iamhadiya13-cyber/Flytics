@@ -6,11 +6,24 @@ export const industries: Industry[] = [
     title: "Manufacturing",
     icon: "Factory",
     description: "Unify production, finance and workforce data to reduce delays and improve efficiency.",
-    challenge: "Production, finance, and HR teams often work from separate systems. When records differ, teams spend time reconciling reports instead of finding the cause of delays.",
+    challenge: "When production, finance and workforce teams work from different numbers, decisions wait and costs build up. We bring your data together so teams can spot problems early, reduce delays and improve production efficiency.",
+    profile: {
+      tagline: "Produce Smarter. Decide Faster. Protect Margins.",
+      headline: "Connected Data. Fewer Delays. Stronger Margins.",
+      introduction: "We unify production, finance and workforce data, so your teams can reduce delays, improve efficiency and make confident decisions on cost and output.",
+      challenges: [
+        { icon: "Unplug", challenge: "Disconnected systems", impact: "Teams see only part of the picture, so problems surface late." },
+        { icon: "FileDiff", challenge: "Mismatched records", impact: "Time goes into checking figures instead of acting on them." },
+        { icon: "Clock", challenge: "Slow reporting", impact: "Decisions on production and costs are made on outdated information." },
+        { icon: "Keyboard", challenge: "Manual data entry", impact: "Errors creep in and skilled people lose hours to routine work." },
+      ],
+    },
     useCases: [
-      { title: "Integrated data warehouse", description: "Bring finance, supply chain, customer, and planning records into one warehouse for manufacturing teams." },
-      { title: "HR data integration", description: "Centralize employee records from HR systems so HR teams can share consistent data across systems." },
-      { title: "Forecast and tax automation", description: "Speed up forecast imports and automate monthly tax calculations for operations teams." },
+      { title: "One View of Your Business", description: "Connect production, finance and workforce data, so every team works from the same numbers." },
+      { title: "Executive Insights", description: "Track output, costs and performance in clear dashboards, and act where it matters most." },
+      { title: "Supplier Disruption & Mitigation", description: "Identify at-risk suppliers and orders early, and plan alternatives before production is affected." },
+      { title: "Preventive Maintenance Alerts", description: "Flag maintenance needs in advance to help reduce unplanned downtime." },
+      { title: "Business Forecasting & Tax Processing", description: "Plan demand and cash with greater confidence, and cut manual effort in tax processing." },
     ],
   },
   {

@@ -7,7 +7,7 @@ import { industries } from "@/content/industries";
 
 export const metadata: Metadata = {
   title: "Industries | Flytics",
-  description: "Explore how Flytics helps teams in six industries connect data, automate reporting, and improve operations.",
+  description: "See how Flytics helps teams across industries turn scattered data into reliable insights, automate reporting and work more efficiently.",
 };
 
 export default function IndustriesPage() {
@@ -15,7 +15,7 @@ export default function IndustriesPage() {
     <>
       <PageHero
         eyebrow="Industries"
-        title="Data solutions for your industry"
+        title="Smarter Decisions for Every Industry"
         description={metadata.description ?? undefined}
         crumbs={[{ label: "Industries" }]}
       />
@@ -26,15 +26,30 @@ export default function IndustriesPage() {
             items={industries.map((industry) => ({
               id: industry.slug,
               title: industry.title,
-              summary: industry.description,
+              summary: industry.profile?.tagline ?? industry.description,
               content: (
-                <div className="flex flex-col items-start gap-5">
+                <div className={industry.profile ? "grid items-start gap-6 lg:grid-cols-2 lg:gap-x-12" : "flex flex-col items-start gap-5"}>
                   <p className="max-w-3xl text-base leading-relaxed text-[#5B6B80]">
                     {industry.challenge}
                   </p>
+                  {industry.profile && (
+                    <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+                      <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#2F6199]">
+                        What We Deliver
+                      </h3>
+                      <ul className="mt-3 border-t border-[#0B1F3A]/15">
+                        {industry.useCases.map(({ title }) => (
+                          <li key={title} className="flex items-start gap-3 border-b border-[#0B1F3A]/10 py-3 text-sm text-[#0B1F3A]">
+                            <span className="mt-2.5 h-px w-4 shrink-0 bg-[#F99F33]" />
+                            {title}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                   <Link
                     href={`/industries/${industry.slug}`}
-                    className="inline-flex items-center gap-2 font-semibold text-[#2F6199] hover:text-[#1B3F6B]"
+                    className="inline-flex w-fit items-center gap-2 font-semibold text-[#2F6199] hover:text-[#1B3F6B]"
                   >
                     Explore {industry.title}
                     <ArrowRight aria-hidden="true" className="h-4 w-4" />

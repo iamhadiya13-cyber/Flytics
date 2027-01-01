@@ -31,13 +31,23 @@ const nextConfig: NextConfig = {
       { source: "/industries/retail-cpg", destination: "/industries/retail-fmcg", permanent: true },
       { source: "/industries/hospitality-real-estate", destination: "/industries/hospitality", permanent: true },
       {
-        source: "/insights/real-time-supply-chain-analytics-lakehouse",
-        destination: "/insights/inventory-refresh-schedule",
+        source: "/case-studies/:slug(national-utility-grid-analytics|smart-factory-iot-modernisation)",
+        destination: "/case-studies",
         permanent: true,
       },
       {
-        source: "/insights/utility-grid-smart-meter-modernisation",
-        destination: "/insights/smart-meter-readings",
+        source: "/insights/:slug(real-time-supply-chain-analytics-lakehouse|inventory-refresh-schedule)",
+        destination: "/insights/earlier-supply-chain-reports",
+        permanent: true,
+      },
+      {
+        source: "/insights/oracle-to-databricks-migration-blueprint",
+        destination: "/insights/migration-accuracy",
+        permanent: true,
+      },
+      {
+        source: "/insights/:slug(utility-grid-smart-meter-modernisation|smart-meter-readings)",
+        destination: "/insights",
         permanent: true,
       },
     ];

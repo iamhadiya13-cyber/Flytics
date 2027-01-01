@@ -5,7 +5,7 @@ import PageHero from "@/components/ui/PageHero";
 
 export const metadata = {
   title: "Insights | Flytics",
-  description: "Practical guides to data migration, supply chain reporting and data engineering.",
+  description: "Practical guides to database migration, data integration, reliable pipelines and accurate reporting.",
 };
 
 const icons = { "Data migration": Database, "Supply chain": Truck, "Data engineering": Layers };

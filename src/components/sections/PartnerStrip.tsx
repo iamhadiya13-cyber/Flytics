@@ -3,14 +3,16 @@ import Link from "next/link";
 import { getPartners } from "@/content/partners";
 import SectionHeader from "@/components/ui/SectionHeader";
 
-export default function PartnerStrip() {
+export default function PartnerStrip({
+  description = "We work with leading technology partners to deliver reliable, scalable data and AI solutions for your business.",
+}: { description?: string }) {
   return (
     <section id="partners" className="scroll-mt-28 border-y border-[#E3ECF5] bg-white py-16 lg:py-20">
       <div className="mx-auto max-w-[1200px] px-4 md:px-8">
         <SectionHeader
           eyebrow="Our Partners"
           title="Powered by Trusted Technology"
-          description="We work with leading technology partners to deliver reliable, scalable data and AI solutions for your business."
+          description={description}
           animate={false}
         />
         <div className="mt-10 grid grid-cols-3 items-center gap-5 sm:gap-10">

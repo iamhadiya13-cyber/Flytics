@@ -6,7 +6,10 @@ import Button from "@/components/ui/Button";
 import PageHero from "@/components/ui/PageHero";
 import SectionHeader from "@/components/ui/SectionHeader";
 import Accordion from "@/components/ui/Accordion";
-import { ArrowRight } from "lucide-react";
+import Card from "@/components/ui/Card";
+import { ArrowRight, Clock, FileDiff, Keyboard, Unplug } from "lucide-react";
+
+const challengeIcons = { Clock, FileDiff, Keyboard, Unplug };
 
 export async function generateStaticParams() {
   return industries.map((i) => ({
@@ -25,7 +28,7 @@ export async function generateMetadata({
 
   return {
     title: `${ind.title} Data Solutions | Flytics`,
-    description: ind.description,
+    description: ind.profile?.introduction ?? ind.description,
     alternates: { canonical: `/industries/${ind.slug}` },
   };
 }
@@ -45,8 +48,15 @@ export default async function IndustryDetailPage({
     <>
       <PageHero
         eyebrow="Industry"
-        title={ind.title}
-        description={ind.description}
+        title={ind.profile ? (
+          <>
+            {ind.title}
+            <span className="mt-4 block text-balance text-xl font-semibold tracking-normal text-[#73A8D9] sm:text-2xl">
+              {ind.profile.headline}
+            </span>
+          </>
+        ) : ind.title}
+        description={ind.profile?.introduction ?? ind.description}
         crumbs={[{ label: "Industries", href: "/industries" }, { label: ind.title }]}
       >
         {/* <Button href="/contact" variant="primary" size="lg">
@@ -57,10 +67,32 @@ export default async function IndustryDetailPage({
 
       <section className="bg-white py-16 lg:py-20">
         <div className="mx-auto max-w-[1200px] px-4 md:px-8">
-          <SectionHeader eyebrow="Industry challenges" title="What teams face" />
-          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[#5B6B80]">
-            {ind.challenge}
-          </p>
+          <SectionHeader
+            eyebrow="Industry Challenges"
+            title={ind.profile ? "What Slows Your Teams Down" : "What teams face"}
+          />
+          {ind.profile ? (
+            <ul aria-label="Challenges and business impacts" className="mt-10 grid gap-5 sm:grid-cols-2 min-[75rem]:grid-cols-4">
+              {ind.profile.challenges.map(({ icon, challenge, impact }) => {
+                const Icon = challengeIcons[icon];
+                return (
+                  <li key={challenge} className="min-w-0 sm:subgrid-rows-3">
+                    <Card hover={false} className="h-full sm:subgrid-rows-3 lg:p-7">
+                      <span className="mb-5 inline-flex size-12 items-center justify-center rounded-xl bg-[#E8F1FA] text-[#2F6199]">
+                        <Icon aria-hidden="true" className="size-6" />
+                      </span>
+                      <h3 className="text-xl font-bold leading-snug text-[#0B1F3A]">{challenge}</h3>
+                      <p className="mt-2 text-base leading-relaxed text-[#5B6B80]">{impact}</p>
+                    </Card>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[#5B6B80]">
+              {ind.challenge}
+            </p>
+          )}
           <Accordion
             className="mt-12"
             defaultOpenId="deliverables"
@@ -68,7 +100,7 @@ export default async function IndustryDetailPage({
             items={[
               {
                 id: "deliverables",
-                title: "What we deliver",
+                title: ind.profile ? "What We Deliver" : "What we deliver",
                 content: (
                   <ol className="border-t border-[#0B1F3A]/10">
                     {ind.useCases.map(({ title, description }, index) => (

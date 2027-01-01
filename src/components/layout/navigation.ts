@@ -65,11 +65,9 @@ export const navigation: NavigationItem[] = [
   { name: "Partnerships", href: "/partnerships" },
   {
     name: "About",
-    href: "/about",
-    overviewLabel: "About Flytics",
     subItems: [
-      { title: "Who We Are", href: "/about#who-we-are", description: "Who we are and how we help businesses", icon: Building2 },
-      { title: "Our Story", href: "/about#story", description: "From visual analytics to AI-driven insights", icon: BookOpen },
+      { title: "Who We Are", href: "/about", description: "Who we are and how we help businesses", icon: Building2 },
+      { title: "Our Journey", href: "/about/our-journey", description: "From Oracle analytics to AI-driven decisions", icon: BookOpen },
       { title: "Life@Flytics", href: "/life-at-flytics", description: "How we work, learn and grow together", icon: Users },
       { title: "Careers", href: "/careers", description: "Open roles and how to apply", icon: Briefcase },
     ],

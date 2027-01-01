@@ -1,111 +1,175 @@
+﻿import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CodeXml, Handshake, Users } from "lucide-react";
+import {
+  ArrowRight, ChartNoAxesCombined, Cloud, Compass, Handshake, Headset,
+  Network, ShieldCheck, Target, Users, Workflow,
+} from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import SectionHeader from "@/components/ui/SectionHeader";
-import Card from "@/components/ui/Card";
-import ProcessTimeline from "@/components/sections/ProcessTimeline";
 import PartnerStrip from "@/components/sections/PartnerStrip";
+import ContactCta from "@/components/layout/ContactCta";
+import AboutCards from "./AboutCards";
 
-export const metadata = {
-  title: "About Flytics",
-  description: "Meet the people behind Flytics and learn how we help businesses make better decisions with data.",
+const introduction = "We turn scattered information into reliable data foundations, so your business can act faster, cut manual effort and decide with confidence.";
+
+export const metadata: Metadata = {
+  title: "About Us",
+  description: introduction,
+  alternates: { canonical: "/about" },
 };
 
-const journey = [
+const identity = [
   {
-    title: "Visual analytics",
-    description: "We started by building interactive dashboards so business teams could explore trends and understand what was driving performance.",
+    title: "Why we exist",
+    icon: Compass,
+    description: "No business should have to make important decisions in the dark. Strong data foundations lead to strong business decisions.",
   },
   {
-    title: "Data engineering and integration",
-    description: "As clients began comparing figures across systems, we helped them connect those sources and automate the work of preparing data for reports.",
+    title: "How we work",
+    icon: Handshake,
+    description: "We start with your questions, not the technology, and stay with you from the first review to ongoing support.",
   },
   {
-    title: "AI-driven analytics",
-    description: "Today, our partnerships with Databricks, Oracle, and Anthropic help us build on that foundation. Teams can use AI to identify supply chain disruptions and see which orders need attention first.",
+    title: "What we do",
+    icon: Workflow,
+    description: "We use cloud, data engineering, integration, analytics and AI to connect your data and automate reporting. A retailer, for example, can spot low stock by location and restock before sales are lost.",
   },
 ];
+
+const direction = [
+  {
+    title: "Vision",
+    icon: Compass,
+    description: "To be the most trusted data and AI partner for enterprises, where every business decision is guided by reliable data, made with confidence and turned into lasting growth across India, the GCC and beyond.",
+  },
+  {
+    title: "Mission",
+    icon: Target,
+    description: "To help enterprises turn scattered data into confident decisions by building strong data foundations, connecting systems and applying analytics and AI that simplify operations, reduce manual effort and deliver measurable business value.",
+  },
+];
+
 const commitments = [
   {
-    title: "Reliable engineering",
-    icon: CodeXml,
-    description: "We test data quality and build systems your teams can rely on for day-to-day decisions.",
-  },
-  {
-    title: "Business priorities",
+    title: "Customer Centricity",
     icon: Handshake,
-    description: "We agree on the decisions your team needs to make before choosing the tools to support them.",
+    description: "We focus on your business priorities first, then choose the right tools.",
   },
   {
-    title: "Team ownership",
+    title: "Ownership",
     icon: Users,
-    description: "We document the system and train your team to manage it after handover.",
+    description: "We document what we build and train your team to run it confidently.",
+  },
+  {
+    title: "Reliability & Excellence",
+    icon: ShieldCheck,
+    description: "We test data quality and build dependable systems for everyday decisions.",
   },
 ];
+
+const advantages = [
+  {
+    title: "End-to-End Expertise",
+    icon: ChartNoAxesCombined,
+    description: "Engineering, dashboards, integration and AI from one team, with no vendor juggling.",
+  },
+  {
+    title: "Built Around Your Industry",
+    icon: Target,
+    description: "Solutions shaped around how you work, from manufacturing and retail to finance and hospitality.",
+  },
+  {
+    title: "Future-Ready Technology",
+    icon: Cloud,
+    description: "Leading data and AI platforms, chosen to scale with your needs.",
+  },
+  {
+    title: "Connected Systems",
+    icon: Network,
+    description: "Information flows across applications, reducing re-entry and reporting delays.",
+  },
+  {
+    title: "Ongoing Support",
+    icon: Headset,
+    description: "Fixes, updates and improvements as your business changes.",
+  },
+];
+
+const container = "mx-auto max-w-[1200px] px-4 md:px-8";
+const threeCards = "mt-8 grid gap-5 sm:grid-cols-3";
+const section = "border-t border-[#E3ECF5] bg-white py-14 lg:py-16";
 
 export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About us"
-        title="Making business decisions easier"
-        description={metadata.description}
-        crumbs={[{ label: "About" }]}
+        eyebrow="About Us"
+        title="Making Better Decisions Easier"
+        description={introduction}
+        crumbs={[{ label: "About Us" }]}
       />
 
-      <section id="who-we-are" className="scroll-mt-28 bg-white py-14 lg:py-20">
-        <div className="mx-auto max-w-[1200px] px-4 md:px-8">
-          <SectionHeader eyebrow="Company" title="Who We Are" />
-          <div className="mt-6 max-w-4xl space-y-4 text-base leading-relaxed text-[#5B6B80]">
-            <p className="text-lg font-medium leading-relaxed text-[#0B1F3A]">
-              Flytics brings together data engineers, analysts, and industry specialists to help
-              businesses make better decisions with their data.
-            </p>
-            <p>
-              We work with your team to understand the questions behind each report. For example,
-              a retail team might need to know which products risk running out. We connect sales
-              and inventory records, automate updates, and build dashboards that let the team
-              explore stock levels by product and location.
-            </p>
-          </div>
-          <Link href="/life-at-flytics" className="mt-6 inline-flex items-center gap-2 text-base font-bold text-[#2F6199] hover:text-[#1B3F6B]">
+      <section id="who-we-are" className="scroll-mt-28 bg-white py-14 lg:py-16">
+        <div className={container}>
+          <SectionHeader
+            eyebrow="Who We Are"
+            title="Your Trusted Data & AI Partner"
+            description="We are data engineers, analysts and industry specialists who help enterprises turn data into measurable business value."
+          />
+          <AboutCards items={identity} className={threeCards} />
+          <Link href="/life-at-flytics" className="mt-6 inline-flex items-center gap-2 font-bold text-[#2F6199] hover:text-[#1B3F6B]">
             Explore Life@Flytics
-            <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
         </div>
       </section>
 
-      <section id="story" className="scroll-mt-28 border-t border-[#E3ECF5] bg-[#F6F9FC] py-14 lg:py-20">
-        <div className="mx-auto max-w-[1200px] px-4 md:px-8">
-          <SectionHeader eyebrow="Our journey" title="Our Story" />
-          <ol className="mt-9 max-w-4xl border-l border-[#B8D0E9]">
-            {journey.map(({ title, description }) => (
-              <li key={title} className="relative pb-8 pl-7 last:pb-0 sm:pl-10">
-                <span aria-hidden="true" className="absolute -left-1.5 top-2.5 size-3 rounded-full bg-[#F99F33]" />
-                <h3 className="text-xl font-bold text-[#0B1F3A]">{title}</h3>
-                <p className="mt-2 text-base leading-relaxed text-[#5B6B80]">{description}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-      <section className="border-t border-[#E3ECF5] bg-white py-16 lg:py-20">
-        <div className="mx-auto max-w-[1200px] px-4 md:px-8">
-          <SectionHeader eyebrow="Our commitments" title="What clients can expect" />
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {commitments.map(({ icon: Icon, title, description }) => (
-              <Card key={title} hover={false} className="md:subgrid-rows-3">
-                <Icon aria-hidden="true" className="mb-4 h-7 w-7 text-[#2F6199]" />
-                <h3 className="text-xl font-bold text-[#0B1F3A]">{title}</h3>
-                <p className="mt-2 text-base leading-relaxed text-[#5B6B80]">{description}</p>
-              </Card>
-            ))}
-          </div>
+      <section className={section}>
+        <div className={container}>
+          <SectionHeader title="Vision & Mission" />
+          <AboutCards items={direction} className="mt-8 grid gap-5 sm:grid-cols-2" />
         </div>
       </section>
 
-      <ProcessTimeline eyebrow="Approach" title="How we deliver" compact />
-      <PartnerStrip />
+      <section className={section}>
+        <div className={container}>
+          <SectionHeader
+            eyebrow="Our Commitments"
+            title="What You Can Count On"
+            description="Clear priorities, accountable delivery and solutions your teams can rely on."
+          />
+          <AboutCards items={commitments} className={threeCards} />
+        </div>
+      </section>
+
+      <section aria-label="Why Choose Flytics" className="border-t border-[#E3ECF5] bg-[#F6F9FC] py-14 lg:py-16">
+        <div className={`${container} grid items-start gap-7 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-12`}>
+          <SectionHeader
+            eyebrow="Why Choose Flytics"
+            title="One Partner for Your Data Journey"
+            description="Fewer handoffs, clearer accountability and solutions that grow with your business."
+            className="[&>h2]:max-w-none"
+          />
+          <ul className="divide-y divide-[#E3ECF5] rounded-2xl border border-[#E3ECF5] bg-white px-4 shadow-sm sm:px-6">
+            {advantages.map(({ title, description, icon: Icon }) => (
+              <li key={title} className="flex items-start gap-3 py-4 sm:gap-4">
+                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#E8F1FA] text-[#2F6199]">
+                  <Icon aria-hidden="true" className="size-5" />
+                </span>
+                <div className="min-w-0">
+                  <h3 className="text-lg font-bold leading-snug text-[#0B1F3A]">{title}</h3>
+                  <p className="mt-1 text-base leading-relaxed text-[#5B6B80]">{description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <PartnerStrip description="We work with leading technology partners to deliver reliable, scalable data and AI solutions." />
+      <div className="bg-white px-4 py-8 text-center">
+        <ContactCta label="Have a data challenge? Let's talk." />
+      </div>
     </>
   );
 }

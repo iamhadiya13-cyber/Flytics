@@ -1,17 +1,12 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { caseStudies } from "@/content/case-studies";
 import PageHero from "@/components/ui/PageHero";
-import Accordion from "@/components/ui/Accordion";
-import SectionHeader from "@/components/ui/SectionHeader";
-import FadeUp from "@/components/motion/FadeUp";
-import { ArrowRight } from "lucide-react";
 
 export async function generateStaticParams() {
-  return caseStudies.map((c) => ({
-    slug: c.slug,
-  }));
+  return caseStudies.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -20,13 +15,13 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = caseStudies.find((c) => c.slug === slug);
-  if (!project) return { title: "Case Study Not Found" };
+  const story = caseStudies.find((entry) => entry.slug === slug);
+  if (!story) return { title: "Case Study Not Found" };
 
   return {
-    title: `${project.title} | Flytics Case Study`,
-    description: project.challenge,
-    alternates: { canonical: `/case-studies/${project.slug}` },
+    title: `${story.title} | Flytics Case Study`,
+    description: story.results[0],
+    alternates: { canonical: `/case-studies/${story.slug}` },
   };
 }
 
@@ -36,93 +31,55 @@ export default async function CaseStudyDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const projectIndex = caseStudies.findIndex((c) => c.slug === slug);
-  if (projectIndex === -1) notFound();
+  const index = caseStudies.findIndex((entry) => entry.slug === slug);
+  if (index === -1) notFound();
 
-  const project = caseStudies[projectIndex];
-  const nextProject = caseStudies[(projectIndex + 1) % caseStudies.length];
+  const story = caseStudies[index];
+  const nextStory = caseStudies[(index + 1) % caseStudies.length];
 
   return (
     <>
       <PageHero
-        eyebrow={`${project.industry}`}
-        title={project.title}
-        crumbs={[{ label: "Case Studies", href: "/case-studies" }, { label: project.industry }]}
+        compact
+        eyebrow={story.industry}
+        title={story.title}
+        crumbs={[{ label: "Case Studies", href: "/case-studies" }]}
       />
-
-      {/* Problem / Approach / Results as accordion rows */}
-      <section className="bg-white py-20 lg:py-28">
-        <div className="mx-auto max-w-[1200px] px-4 md:px-8">
-          <SectionHeader
-            eyebrow="The project"
-            title="Problem, approach and result"
-            description="Open each step to read how the work unfolded."
-          />
-          <FadeUp className="mt-14">
-            <Accordion
-              defaultOpenId="problem"
-              items={[
-                {
-                  id: "problem",
-                  title: "The problem",
-                  summary: "What was getting in the way",
-                  content: (
-                    <p className="max-w-3xl text-lg leading-relaxed text-[#0F172A]">
-                      {project.challenge}
-                    </p>
-                  ),
-                },
-                {
-                  id: "approach",
-                  title: "The approach",
-                  summary: "What we built and how",
-                  content: (
-                    <p className="max-w-3xl text-lg leading-relaxed text-[#0F172A]">
-                      {project.solution}
-                    </p>
-                  ),
-                },
-                {
-                  id: "results",
-                  title: "The results",
-                  summary: `${project.results.length} outcomes`,
-                  content: (
-                    <ul className="border-t border-[#0B1F3A]/10">
-                      {project.results.map((res, idx) => (
-                        <li
-                          key={idx}
-                          className="flex gap-5 border-b border-[#0B1F3A]/10 py-4"
-                        >
-                          <span className="font-[family-name:var(--font-sora)] text-sm font-semibold text-[#F99F33]">
-                            {String(idx + 1).padStart(2, "0")}
-                          </span>
-                          <p className="text-base font-medium text-[#0B1F3A]">{res}</p>
-                        </li>
-                      ))}
-                    </ul>
-                  ),
-                },
-              ]}
-            />
-          </FadeUp>
+      <div className="mx-auto max-w-[1200px] px-4 py-10 md:px-8 lg:py-14">
+        <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-12">
+          <div className="space-y-6">
+            <section>
+              <h2 className="text-xl font-bold text-[#0B1F3A]">The challenge</h2>
+              <p className="mt-2 text-base leading-relaxed text-[#5B6B80]">{story.challenge}</p>
+            </section>
+            <section>
+              <h2 className="text-xl font-bold text-[#0B1F3A]">What we did</h2>
+              <p className="mt-2 text-base leading-relaxed text-[#5B6B80]">{story.solution}</p>
+            </section>
+          </div>
+          <section className="rounded-2xl border border-[#E3ECF5] bg-[#F6F9FC] p-5 sm:p-6">
+            <h2 className="text-xl font-bold text-[#0B1F3A]">What changed</h2>
+            <ul className="mt-3 space-y-3">
+              {story.results.map((result) => (
+                <li key={result} className="flex items-start gap-2.5 text-base leading-relaxed text-[#0B1F3A]">
+                  <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-[#2F6199]" />
+                  <span>{result}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
-      </section>
-
-      {/* Next project */}
-      <section className="border-t border-[#0B1F3A]/15 bg-white py-12">
-        <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-6 px-4 md:px-8 sm:flex-row sm:items-center">
-          <Link href="/case-studies" className="link-underline text-sm font-semibold text-[#5B6B80] hover:text-[#0B1F3A]">
-            &larr; Back to all case studies
+        <nav aria-label="Case study navigation" className="mt-8 flex flex-col gap-4 border-t border-[#E3ECF5] pt-5 text-sm font-semibold text-[#2F6199] sm:flex-row sm:justify-between sm:gap-8">
+          <Link href="/case-studies" className="inline-flex w-fit items-center gap-2 hover:underline sm:shrink-0">
+            <ArrowLeft aria-hidden="true" className="size-4 shrink-0" />
+            All case studies
           </Link>
-          <Link
-            href={`/case-studies/${nextProject.slug}`}
-            className="group inline-flex items-center gap-3 font-[family-name:var(--font-sora)] text-lg font-bold text-[#2F6199] hover:text-[#F99F33]"
-          >
-            Next: {nextProject.title}
-            <ArrowRight className="h-5 w-5 transition-transform duration-500 group-hover:translate-x-2" />
+          <Link href={`/case-studies/${nextStory.slug}`} className="inline-flex w-fit items-center gap-2 hover:underline sm:text-right">
+            <span>Next case study — {nextStory.title}</span>
+            <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
           </Link>
-        </div>
-      </section>
+        </nav>
+      </div>
     </>
   );
 }
