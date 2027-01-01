@@ -176,9 +176,23 @@ export default function AboutPage() {
       </section>
 
       <PartnerStrip description="We work with leading technology partners to deliver reliable, scalable data and AI solutions." />
-      <div className="bg-white px-4 py-8 text-center">
-        <ContactCta label="Have a data challenge? Let's talk." />
-      </div>
+      <section aria-labelledby="about-contact-heading" className="bg-white pb-12 pt-8 sm:pb-16">
+        <div className={container}>
+          <div className="flex flex-col items-start gap-6 rounded-[20px] border border-[#E3ECF5] bg-[#F6F9FC] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8 lg:px-10">
+            <div>
+              <h2 id="about-contact-heading" className="font-[family-name:var(--font-sora)] text-2xl font-bold leading-snug tracking-tight text-[#0B1F3A] sm:text-3xl">
+                Have a data challenge?
+              </h2>
+              <p className="mt-2 text-base leading-relaxed text-[#5B6B80]">
+                Tell us what you want to achieve and where your team needs support.
+              </p>
+            </div>
+            <div className="shrink-0">
+              <ContactCta label="Let's Talk" />
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
