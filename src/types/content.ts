@@ -92,7 +92,11 @@ export interface Industry {
   title: string;
   description: string;
   challenge: string;
-  useCases: { title: string; description: string }[];
+  useCases: {
+    title: string;
+    description: string;
+    icon?: "Layers" | "ChartNoAxesCombined" | "ShieldAlert" | "Wrench" | "Calculator";
+  }[];
   icon: IconName;
 }
 

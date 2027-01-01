@@ -19,11 +19,11 @@ export const industries: Industry[] = [
       ],
     },
     useCases: [
-      { title: "One View of Your Business", description: "Connect production, finance and workforce data, so every team works from the same numbers." },
-      { title: "Executive Insights", description: "Track output, costs and performance in clear dashboards, and act where it matters most." },
-      { title: "Supplier Disruption & Mitigation", description: "Identify at-risk suppliers and orders early, and plan alternatives before production is affected." },
-      { title: "Preventive Maintenance Alerts", description: "Flag maintenance needs in advance to help reduce unplanned downtime." },
-      { title: "Business Forecasting & Tax Processing", description: "Plan demand and cash with greater confidence, and cut manual effort in tax processing." },
+      { icon: "Layers", title: "One View of Your Business", description: "Connect production, finance and workforce data, so every team works from the same numbers." },
+      { icon: "ChartNoAxesCombined", title: "Executive Insights", description: "Track output, costs and performance in clear dashboards, and act where it matters most." },
+      { icon: "ShieldAlert", title: "Supplier Disruption & Mitigation", description: "Identify at-risk suppliers and orders early, and plan alternatives before production is affected." },
+      { icon: "Wrench", title: "Preventive Maintenance Alerts", description: "Flag maintenance needs in advance to help reduce unplanned downtime." },
+      { icon: "Calculator", title: "Business Forecasting & Tax Processing", description: "Plan demand and cash with greater confidence, and cut manual effort in tax processing." },
     ],
   },
   {
