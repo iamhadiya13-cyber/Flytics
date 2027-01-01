@@ -14,8 +14,9 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL("https://flytics.com"),
   title: {
-    default: "Flytics | Oracle, Databricks & Claude Partner",
-    template: "%s | Flytics",
+    default: "Flytics",
+    // A fixed template keeps child routes from adding their own tab text.
+    template: "Flytics",
   },
   description:
     "Flytics delivers enterprise data engineering, analytics, and AI. Our partnerships include Databricks, Oracle, and Anthropic’s Claude Partner Network.",
