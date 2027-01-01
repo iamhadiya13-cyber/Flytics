@@ -6,6 +6,11 @@
 export type IconName = string;
 
 export type DetailCardIcon =
+  | "BedDouble" | "CalendarCheck" | "CalendarMinus" | "DoorClosed" | "Footprints" | "Funnel"
+  | "MapPinOff" | "ReceiptText" | "Tags" | "Unlink"
+  | "BellRing" | "CalendarX" | "ClipboardList" | "Diff" | "EyeOff" | "FileClock"
+  | "FileWarning" | "Hourglass" | "LockKeyhole" | "PackageOpen" | "PackageX"
+  | "Scale" | "SearchX" | "Server" | "Warehouse"
   | "Bot" | "BrainCircuit" | "Building2" | "Cable" | "Calculator" | "CalendarCog"
   | "ChartNoAxesColumn" | "ChartNoAxesCombined" | "ClipboardCheck" | "Cloud" | "CloudUpload"
   | "Crosshair" | "DatabaseBackup" | "DatabaseZap" | "DraftingCompass" | "FileCheck2"
@@ -92,8 +97,10 @@ export interface Industry {
     tagline: string;
     headline: string;
     introduction: string;
+    challengesHeading?: string;
+    challengesIntroduction?: string;
     challenges: {
-      icon: "Unplug" | "FileDiff" | "Clock" | "Keyboard";
+      icon: DetailCardIcon | "Unplug" | "FileDiff" | "Clock" | "Keyboard";
       challenge: string;
       impact: string;
     }[];

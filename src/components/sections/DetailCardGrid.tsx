@@ -1,4 +1,8 @@
 import {
+  BedDouble, CalendarCheck, CalendarMinus, DoorClosed, Footprints, Funnel, MapPinOff,
+  ReceiptText, Tags, Unlink,
+  BellRing, CalendarX, ClipboardList, Diff, EyeOff, FileClock, FileWarning, Hourglass, LockKeyhole,
+  PackageOpen, PackageX, Scale, SearchX, Server, Warehouse,
   Bot, BrainCircuit, Building2, Cable, Calculator, CalendarCog, ChartNoAxesColumn,
   ChartNoAxesCombined, ClipboardCheck, Clock, Cloud, CloudUpload, Crosshair, DatabaseBackup,
   DatabaseZap, DraftingCompass, FileCheck2, FileCode, FileDiff, FileSearch, Files, Gauge,
@@ -10,6 +14,10 @@ import {
 import Card from "@/components/ui/Card";
 
 const icons = {
+  BedDouble, CalendarCheck, CalendarMinus, DoorClosed, Footprints, Funnel, MapPinOff,
+  ReceiptText, Tags, Unlink,
+  BellRing, CalendarX, ClipboardList, Diff, EyeOff, FileClock, FileWarning, Hourglass, LockKeyhole,
+  PackageOpen, PackageX, Scale, SearchX, Server, Warehouse,
   Bot, BrainCircuit, Building2, Cable, Calculator, CalendarCog, ChartNoAxesColumn,
   ChartNoAxesCombined, ClipboardCheck, Clock, Cloud, CloudUpload, Crosshair, DatabaseBackup,
   DatabaseZap, DraftingCompass, FileCheck2, FileCode, FileDiff, FileSearch, Files, Gauge,

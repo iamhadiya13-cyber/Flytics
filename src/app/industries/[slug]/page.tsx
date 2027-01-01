@@ -66,7 +66,8 @@ export default async function IndustryDetailPage({
         <div className="mx-auto max-w-[1200px] px-4 md:px-8">
           <SectionHeader
             eyebrow="Industry Challenges"
-            title={ind.profile ? "What Slows Your Teams Down" : "What teams face"}
+            title={ind.profile?.challengesHeading ?? (ind.profile ? "What Slows Your Teams Down" : "What teams face")}
+            description={ind.profile?.challengesIntroduction}
           />
           {ind.profile ? (
             <DetailCardGrid
