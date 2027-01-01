@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+/* Share content rows across adjacent cards or fields, including through wrappers.
+   The parent grid keeps the gap between cards, while each item keeps its own margins. */
+@utility subgrid-rows-* {
+  @supports (grid-template-rows: subgrid) {
+    display: grid;
+    grid-row: span --value(integer);
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+}
+
 /* ───────────────────────────────────────────────
    Brand Design Tokens (CSS Custom Properties)
    ─────────────────────────────────────────────── */

@@ -24,7 +24,7 @@ export default function IndustryChips() {
               <Link
                 key={industry.slug}
                 href={`/industries/${industry.slug}`}
-                className="group flex flex-col items-start rounded-2xl border border-[#E3ECF5] bg-white p-6 shadow-[0_10px_30px_-12px_rgba(11,31,58,0.25)] transition-[border-color,box-shadow] hover:border-[#72A6D9] hover:shadow-[0_16px_40px_-12px_rgba(11,31,58,0.3)]"
+                className="group flex flex-col items-start rounded-2xl border border-[#E3ECF5] bg-white p-6 shadow-[0_10px_30px_-12px_rgba(11,31,58,0.25)] transition-[border-color,box-shadow] hover:border-[#72A6D9] hover:shadow-[0_16px_40px_-12px_rgba(11,31,58,0.3)] md:subgrid-rows-4"
               >
                 {Icon && <Icon aria-hidden="true" className="mb-4 h-7 w-7 text-[#2F6199]" />}
                 <h3 className="mb-2 text-xl leading-snug font-bold text-[#0B1F3A] group-hover:text-[#2F6199]">

@@ -64,7 +64,7 @@ export default function CareersPage() {
           <SectionHeader eyebrow="Why Flytics" title="Working with us" />
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {perks.map((perk) => (
-              <Card key={perk.title} hover={false}>
+              <Card key={perk.title} hover={false} className="md:subgrid-rows-2">
                 <h3 className="text-xl font-bold text-[#0B1F3A]">{perk.title}</h3>
                 <p className="mt-2 text-base leading-relaxed text-[#5B6B80]">{perk.description}</p>
               </Card>

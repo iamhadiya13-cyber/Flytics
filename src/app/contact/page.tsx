@@ -152,9 +152,9 @@ export default function ContactPage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                       {/* Company */}
-                      <div>
-                        <label htmlFor="company" className="block text-xs font-bold uppercase tracking-wider text-[#0B1F3A] mb-2">
-                          Organization / Institution Name *
+                      <div className="sm:subgrid-rows-3">
+                        <label htmlFor="company" className="block text-balance text-xs font-bold uppercase tracking-wider text-[#0B1F3A] mb-2">
+                          Organization / Institution Name&nbsp;*
                         </label>
                         <input id="company" autoComplete="organization" aria-required="true"
                           type="text"
@@ -168,8 +168,8 @@ export default function ContactPage() {
                       </div>
 
                       {/* Phone */}
-                      <div>
-                        <label htmlFor="phone" className="block text-xs font-bold uppercase tracking-wider text-[#0B1F3A] mb-2">
+                      <div className="sm:subgrid-rows-3">
+                        <label htmlFor="phone" className="block text-balance text-xs font-bold uppercase tracking-wider text-[#0B1F3A] mb-2">
                           Phone / Mobile Number (optional)
                         </label>
                         <input id="phone"

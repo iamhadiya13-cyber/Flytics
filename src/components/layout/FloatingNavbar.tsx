@@ -16,7 +16,10 @@ export default function FloatingNavbar() {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
-  const [activeMenu, setActiveMenu] = useState<string | null>(null);
+  const [activeMenu, setActiveMenu] = useState<{
+    item: (typeof navigation)[number];
+    clicked?: boolean;
+  } | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [hoverName, setHoverName] = useState<string | null>(null);
 
@@ -31,6 +34,18 @@ export default function FloatingNavbar() {
     mass: 0.6,
     restDelta: 0.0005,
   });
+
+  useEffect(() => {
+    // Clear the previous layout's menus when crossing the lg breakpoint.
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const closeMenus = () => {
+      setMobileOpen(false);
+      setActiveMenu(null);
+      setHoverName(null);
+    };
+    desktop.addEventListener("change", closeMenus);
+    return () => desktop.removeEventListener("change", closeMenus);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -68,6 +83,10 @@ export default function FloatingNavbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const dropdown = (
+    <MegaMenu category={activeMenu?.item.name ?? null} onClose={() => setActiveMenu(null)} />
+  );
+
   return (
     <>
       {/* Scroll progress: thin line fixed to the very top of the screen */}
@@ -91,7 +110,7 @@ export default function FloatingNavbar() {
       >
         <div
           className={cn(
-            "relative grid grid-cols-[auto_1fr_auto] items-center gap-4 rounded-full pl-5 pr-3 transition-[height,background-color,box-shadow,border-color] duration-500",
+            "relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-full pl-4 pr-3 transition-[height,background-color,box-shadow,border-color] duration-500 sm:gap-4 sm:pl-5 lg:grid-cols-[auto_1fr_auto]",
             isScrolled
               ? "h-[70px] bg-white/45 text-[#0B1F3A] shadow-[0_12px_40px_-12px_rgba(11,31,58,0.25)] backdrop-blur-2xl backdrop-saturate-150 border border-white/60"
               : "h-[76px] bg-white/80 text-[#0B1F3A] border border-[#E3ECF5] backdrop-blur-md shadow-sm"
@@ -100,10 +119,10 @@ export default function FloatingNavbar() {
           {/* Left: Brand Logo */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 font-[family-name:var(--font-sora)] font-bold tracking-tight"
+            className="flex w-fit max-w-full items-center"
             aria-label="Flytics Home"
           >
-            <Logo height={isScrolled ? 38 : 40} priority />
+            <Logo height={isScrolled ? 38 : 40} className="object-contain object-left" priority />
           </Link>
 
           {/* Center: Desktop Nav Links */}
@@ -113,22 +132,17 @@ export default function FloatingNavbar() {
                 ({ href }) => pathname === href || pathname.startsWith(href + "/")
               );
 
-              return (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  onMouseEnter={() => {
-                    setHoverName(item.name);
-                    setActiveMenu(item.subItems ? item.name : null);
-                  }}
-                  onFocus={() => setActiveMenu(item.subItems ? item.name : null)}
-                  onClick={() => setActiveMenu(null)}
-                  aria-current={isActive ? "page" : undefined}
-                  className={cn(
-                    "relative isolate flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-500",
-                    isActive ? "text-white" : "text-[#0B1F3A]/80 hover:text-[#0B1F3A]"
-                  )}
-                >
+              const expanded = activeMenu?.item === item;
+              const onMouseEnter = () => {
+                setHoverName(item.name);
+                if (!expanded) setActiveMenu(item.subItems ? { item } : null);
+              };
+              const className = cn(
+                "relative isolate flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-500",
+                isActive ? "text-white" : "text-[#0B1F3A]/80 hover:text-[#0B1F3A]"
+              );
+              const label = (
+                <>
                   {/* hover: soft pill that glides between links */}
                   {hoverName === item.name && !isActive && (
                     <motion.span
@@ -150,10 +164,56 @@ export default function FloatingNavbar() {
                     <ChevronDown
                       className={cn(
                         "h-3.5 w-3.5 transition-transform duration-500",
-                        activeMenu === item.name && "rotate-180"
+                        expanded && "rotate-180"
                       )}
                     />
                   )}
+                </>
+              );
+
+              if (!item.href) {
+                return (
+                  <div
+                    key={item.name}
+                    onBlur={(event) => {
+                      if (expanded && !event.currentTarget.contains(event.relatedTarget)) setActiveMenu(null);
+                    }}
+                    onKeyDown={(event) => {
+                      if (event.key === "Escape" && expanded) {
+                        setActiveMenu(null);
+                        event.currentTarget.querySelector("button")?.focus();
+                      }
+                    }}
+                  >
+                    <button
+                      type="button"
+                      className={cn(className, "cursor-pointer")}
+                      aria-expanded={expanded}
+                      onMouseEnter={onMouseEnter}
+                      onClick={() => {
+                        // A pointer may already have opened the panel on hover.
+                        setActiveMenu(expanded && activeMenu.clicked ? null : { item, clicked: true });
+                      }}
+                    >
+                      {label}
+                    </button>
+                    {/* Keep links next in the tab order and unmount when another menu opens. */}
+                    {(!activeMenu || expanded) && dropdown}
+                  </div>
+                );
+              }
+
+              return (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  onMouseEnter={onMouseEnter}
+                  onFocus={() => setActiveMenu(item.subItems ? { item } : null)}
+                  onClick={() => setActiveMenu(null)}
+                  aria-current={isActive ? "page" : undefined}
+                  className={className}
+                >
+                  {label}
                 </Link>
               );
             })}
@@ -181,7 +241,7 @@ export default function FloatingNavbar() {
             </button>
           </div>
 
-          <MegaMenu category={activeMenu} onClose={() => setActiveMenu(null)} />
+          {(!activeMenu || activeMenu.item.href) && dropdown}
         </div>
       </motion.header>
 

@@ -36,7 +36,7 @@ export default function Hero() {
   return (
     <section className="relative isolate overflow-hidden pt-32 pb-10 text-white md:pb-12 lg:grid lg:min-h-[90dvh] lg:content-center lg:pb-9">
       <PageHeroBackground />
-      <div className="mx-auto grid w-[calc(100%-2rem)] max-w-[1100px] items-center gap-9 md:px-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-8 lg:pl-2 xl:gap-10">
+      <div className="mx-auto grid w-full max-w-[1200px] items-center gap-9 px-4 md:px-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-8 xl:gap-10">
         <motion.div
           variants={container}
           initial="hidden"
@@ -53,7 +53,7 @@ export default function Hero() {
               <svg
                 viewBox="0 0 320 14"
                 preserveAspectRatio="none"
-                className="mt-1 block h-3 w-36 max-w-full lg:w-full"
+                className="mt-1 block h-3 w-full max-[460px]:max-w-[7.5em]"
                 aria-hidden="true"
               >
                 <motion.path
@@ -90,7 +90,7 @@ export default function Hero() {
               href="/contact"
               variant="primary"
               size="lg"
-              className="max-w-full text-base font-bold shadow-xl shadow-[#F99F33]/25"
+              className="max-w-full px-3 text-center text-base font-bold shadow-xl shadow-[#F99F33]/25 min-[360px]:px-6 min-[390px]:px-8"
             >
               Have a Data Challenge? Let&apos;s talk.
               <ArrowRight className="h-4 w-4 shrink-0" />
@@ -102,7 +102,7 @@ export default function Hero() {
           alt="Two business analysts reviewing charts and connected data"
           width={1120}
           height={840}
-          sizes="(min-width: 1132px) 420px, (min-width: 1024px) 37vw, (min-width: 544px) 512px, calc(100vw - 32px)"
+          sizes="(min-width: 1200px) 451px, (min-width: 1024px) 38vw, (min-width: 544px) 512px, calc(100vw - 32px)"
           loading="eager"
           className="mx-auto block h-auto w-full max-w-lg lg:max-h-[48svh] lg:object-contain"
         />

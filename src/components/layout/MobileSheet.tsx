@@ -72,6 +72,19 @@ export default function MobileSheet({ isOpen, onClose }: MobileSheetProps) {
             <ul className="border-t border-white/15">
               {navigation.map((link, idx) => {
                 const open = expanded === link.name;
+                const toggle = () => setExpanded(open ? null : link.name);
+                const labelClass = "flex flex-1 items-baseline gap-4 py-4 font-[family-name:var(--font-sora)] text-2xl font-bold text-white transition-colors duration-300 hover:text-[#F99F33]";
+                const label = (
+                  <>
+                    <span aria-hidden="true" className="w-6 text-xs font-semibold text-[#F99F33]">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    {link.name}
+                  </>
+                );
+                const toggleClass =
+                  "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-500 " +
+                  (open ? "rotate-45 border-[#F99F33] bg-[#F99F33] text-[#0B1F3A]" : "border-white/25 text-white");
                 return (
                   <motion.li
                     key={link.name}
@@ -81,28 +94,25 @@ export default function MobileSheet({ isOpen, onClose }: MobileSheetProps) {
                     className="border-b border-white/15"
                   >
                     <div className="flex items-center">
-                      <Link
-                        href={link.href}
-                        onClick={onClose}
-                        className="flex flex-1 items-baseline gap-4 py-4 font-[family-name:var(--font-sora)] text-2xl font-bold text-white transition-colors duration-300 hover:text-[#F99F33]"
-                      >
-                        <span className="w-6 text-xs font-semibold text-[#F99F33]">
-                          {String(idx + 1).padStart(2, "0")}
-                        </span>
-                        {link.name}
-                      </Link>
-                      {link.subItems && (
+                      {link.href ? (
+                        <Link href={link.href} onClick={onClose} className={labelClass}>
+                          {label}
+                        </Link>
+                      ) : (
+                        <button type="button" className="flex w-full items-center" onClick={toggle} aria-expanded={open}>
+                          <span className={labelClass}>{label}</span>
+                          <span className={toggleClass}>
+                            <Plus aria-hidden="true" className="h-4 w-4" />
+                          </span>
+                        </button>
+                      )}
+                      {link.href && link.subItems && (
                         <button
                           type="button"
-                          onClick={() => setExpanded(open ? null : link.name)}
+                          onClick={toggle}
                           aria-expanded={open}
                           aria-label={`Show ${link.name} pages`}
-                          className={
-                            "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-500 " +
-                            (open
-                              ? "rotate-45 border-[#F99F33] bg-[#F99F33] text-[#0B1F3A]"
-                              : "border-white/25 text-white")
-                          }
+                          className={toggleClass}
                         >
                           <Plus className="h-4 w-4" />
                         </button>
@@ -116,7 +126,7 @@ export default function MobileSheet({ isOpen, onClose }: MobileSheetProps) {
                           animate={{ height: "auto", opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
                           transition={{ duration: 0.6, ease: EASE_OUT }}
-                          className="overflow-hidden pl-10"
+                          className="overflow-hidden pl-10 [&>li:last-child]:pb-4"
                         >
                           {link.subItems.map((sub) => (
                             <li key={sub.href}>
@@ -130,7 +140,6 @@ export default function MobileSheet({ isOpen, onClose }: MobileSheetProps) {
                               </Link>
                             </li>
                           ))}
-                          <li className="pb-4" />
                         </motion.ul>
                       )}
                     </AnimatePresence>

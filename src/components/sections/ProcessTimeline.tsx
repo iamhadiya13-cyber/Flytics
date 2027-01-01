@@ -62,11 +62,11 @@ export default function ProcessTimeline({ title, eyebrow, description, compact =
 
 function ProcessSteps() {
   return (
-    <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <ol className="mt-10 grid gap-5 sm:grid-cols-2 min-[75rem]:grid-cols-4">
       {steps.map(({ title, icon: Icon, summary }, index) => (
-        <li key={title}>
-          <FadeUp className="h-full" delay={index * 0.08}>
-            <Card className="flex h-full min-h-48 flex-col sm:min-h-52 lg:p-7" hover={false}>
+        <li key={title} className="sm:subgrid-rows-3">
+          <FadeUp className="h-full sm:subgrid-rows-3" delay={index * 0.08}>
+            <Card className="flex h-full min-h-48 flex-col sm:min-h-52 sm:subgrid-rows-3 lg:p-7" hover={false}>
               <span className="mb-5 inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E8F1FA] text-[#2F6199]">
                 <Icon aria-hidden="true" className="h-6 w-6" />
               </span>

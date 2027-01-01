@@ -42,7 +42,7 @@ export default function Footer() {
       />
 
       <div className="mx-auto max-w-[1200px] px-4 pt-10 md:px-8">
-        <div className="grid grid-cols-1 items-start gap-8 sm:grid-cols-[minmax(0,1fr)_max-content] lg:grid-cols-[minmax(0,4fr)_minmax(0,1.35fr)_minmax(0,5fr)] lg:gap-x-10 xl:gap-x-12">
+        <div className="grid grid-cols-1 items-start gap-y-6 sm:grid-cols-2 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,1.35fr)_minmax(0,5fr)] lg:gap-x-10 xl:gap-x-12">
           {/* Brand */}
           <div className="flex flex-col gap-4">
             <FooterLink href="/" aria-label="Flytics home" className="w-fit">
@@ -52,7 +52,7 @@ export default function Footer() {
               Flytics turns your data into clear visual insights with cloud technology,
               helping you work more efficiently, compete stronger and grow faster.
             </p>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
               <a
                 href="https://www.linkedin.com/company/flytics/"
                 target="_blank"
@@ -76,7 +76,7 @@ export default function Footer() {
           </div>
 
           <nav aria-label="Footer">
-            <ul className="flex flex-col gap-2">
+            <ul className="grid grid-cols-2 gap-x-5 gap-y-2 sm:grid-cols-1">
               {footerLinks.map((l) => (
                 <li key={l.href}>
                   <FooterLink href={l.href} className={linkClass}>

@@ -13,12 +13,10 @@ interface MenuItem {
   icon: LucideIcon;
 }
 
-interface NavigationItem {
-  name: string;
-  href: string;
-  overviewLabel?: string;
-  subItems?: MenuItem[];
-}
+type NavigationItem = { name: string } & (
+  | { href: string; overviewLabel?: string; subItems?: MenuItem[] }
+  | { href?: never; overviewLabel?: never; subItems: MenuItem[] }
+);
 
 const icons: Record<string, LucideIcon> = {
   BarChart3, Building2, CalendarDays, Cpu, Database, Factory, FileCode, Landmark, Network, ShieldAlert, ShoppingCart, Zap,
@@ -59,10 +57,9 @@ export const navigation: NavigationItem[] = [
   },
   {
     name: "Insights",
-    href: "/insights",
     subItems: [
-      { title: "Case Studies", href: "/case-studies", description: "Client challenges, solutions and results", icon: BookOpen },
       { title: "Insights", href: "/insights", description: "Articles on data engineering, analytics and AI", icon: Newspaper },
+      { title: "Case Studies", href: "/case-studies", description: "Client challenges, solutions and results", icon: BookOpen },
     ],
   },
   { name: "Partnerships", href: "/partnerships" },

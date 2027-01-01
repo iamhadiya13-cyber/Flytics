@@ -94,7 +94,7 @@ export default function AboutPage() {
           <SectionHeader eyebrow="Our commitments" title="What clients can expect" />
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {commitments.map(({ icon: Icon, title, description }) => (
-              <Card key={title} hover={false}>
+              <Card key={title} hover={false} className="md:subgrid-rows-3">
                 <Icon aria-hidden="true" className="mb-4 h-7 w-7 text-[#2F6199]" />
                 <h3 className="text-xl font-bold text-[#0B1F3A]">{title}</h3>
                 <p className="mt-2 text-base leading-relaxed text-[#5B6B80]">{description}</p>

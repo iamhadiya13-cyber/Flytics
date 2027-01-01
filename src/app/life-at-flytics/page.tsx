@@ -124,7 +124,7 @@ export default function LifeAtFlyticsPage() {
         <SectionHeader eyebrow="Our culture" title="Working and growing together" />
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {culture.map(({ icon: Icon, title, text }) => (
-            <Card key={title} hover={false}>
+            <Card key={title} hover={false} className="md:subgrid-rows-3">
               <span className="grid size-12 place-items-center rounded-xl bg-[#E8F1FA] text-[#2F6199]">
                 <Icon aria-hidden="true" />
               </span>
@@ -149,9 +149,9 @@ export default function LifeAtFlyticsPage() {
           title="Learning Today. Building Tomorrow."
           description="At Flytics, learning is part of everyday work. We encourage curiosity, knowledge sharing and exploring new possibilities in data, cloud and artificial intelligence."
         />
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 min-[75rem]:grid-cols-4">
           {learning.map(({ icon: Icon, title, text }) => (
-            <Card key={title} hover={false}>
+            <Card key={title} hover={false} className="sm:subgrid-rows-3">
               <span className="grid size-12 place-items-center rounded-xl bg-[#E8F1FA] text-[#2F6199]">
                 <Icon aria-hidden="true" />
               </span>
@@ -165,9 +165,9 @@ export default function LifeAtFlyticsPage() {
         <SectionHeader eyebrow="Team celebrations" title="Moments that bring us together" />
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {moments.map(({ photo, icon, title, text }) => (
-            <Card key={photo} hover={false} className="overflow-hidden p-0">
+            <Card key={photo} hover={false} className="overflow-hidden p-0 md:subgrid-rows-3">
               <TeamPhoto name={photo} alt={title} icon={icon} />
-              <div className="p-6">
+              <div className="p-6 md:subgrid-rows-2">
                 <h3 className="text-xl font-bold text-[#0B1F3A]">{title}</h3>
                 <p className="mt-3 leading-relaxed text-[#5B6B80]">{text}</p>
               </div>
@@ -202,11 +202,11 @@ export default function LifeAtFlyticsPage() {
           title="A Workplace Where People Thrive"
           description="We believe a positive work environment helps people stay motivated, connected and confident in what they do."
         />
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 grid gap-5 sm:grid-cols-2 min-[75rem]:grid-cols-4">
           {wellbeing.map(({ title, icon: Icon, text }, index) => (
-            <li key={title}>
-              <FadeUp className="h-full" delay={index * 0.08}>
-                <Card className="flex h-full min-h-48 flex-col sm:min-h-52 lg:p-7" hover={false}>
+            <li key={title} className="sm:subgrid-rows-3">
+              <FadeUp className="h-full sm:subgrid-rows-3" delay={index * 0.08}>
+                <Card className="flex h-full min-h-48 flex-col sm:min-h-52 sm:subgrid-rows-3 lg:p-7" hover={false}>
                   <span className="mb-5 inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E8F1FA] text-[#2F6199]">
                     <Icon aria-hidden="true" className="h-6 w-6" />
                   </span>

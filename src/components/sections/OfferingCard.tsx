@@ -8,7 +8,7 @@ export default function OfferingCard({ offering, icon: Icon }: { offering: Solut
   const { title, homepageSummary, description } = offering;
 
   return (
-    <Card className="flex h-full flex-col">
+    <Card className="flex h-full flex-col sm:subgrid-rows-4">
       <span className="mb-5 inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E8F1FA] text-[#2F6199]">
         <Icon aria-hidden="true" className="h-6 w-6" />
       </span>

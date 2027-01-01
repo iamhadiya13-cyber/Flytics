@@ -16,7 +16,7 @@ export default function ServiceHighlights() {
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2">
           {solutionOfferings.map((offering, index) => (
-            <FadeUp key={offering.slug} delay={index * 0.08}>
+            <FadeUp key={offering.slug} className="sm:subgrid-rows-4" delay={index * 0.08}>
               <OfferingCard offering={offering} icon={offering.icon === "ShieldAlert" ? ShieldAlert : FileCode} />
             </FadeUp>
           ))}
