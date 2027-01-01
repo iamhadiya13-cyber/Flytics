@@ -1,7 +1,8 @@
 import type { Solution } from "@/types/content";
 // import Button from "@/components/ui/Button";
 import PageHero from "@/components/ui/PageHero";
-import Accordion from "@/components/ui/Accordion";
+import DetailCardGrid from "@/components/sections/DetailCardGrid";
+import SectionHeader from "@/components/ui/SectionHeader";
 import FadeUp from "@/components/motion/FadeUp";
 import ContactCta from "@/components/layout/ContactCta";
 // import { ArrowRight } from "lucide-react";
@@ -60,35 +61,8 @@ export default function OfferingDetail({ solution }: { solution: Solution }) {
               <p className="mt-1 text-base text-[#5B6B80]">{solution.metric.label}</p>
             </FadeUp>
           )}
-          <FadeUp>
-            <Accordion
-              defaultOpenId="capabilities"
-              items={[
-                {
-                  id: "capabilities",
-                  title: "What we deliver",
-                  summary: `${solution.features.length} deliverables`,
-                  content: (
-                    <ol className="border-t border-[#0B1F3A]/10">
-                      {solution.features.map((feature, idx) => (
-                        <li
-                          key={feature.title}
-                          className="grid grid-cols-12 gap-x-4 border-b border-[#0B1F3A]/10 py-4"
-                        >
-                          <span className="col-span-2 font-[family-name:var(--font-sora)] text-sm font-semibold text-[#F99F33] sm:col-span-1">
-                            {String(idx + 1).padStart(2, "0")}
-                          </span>
-                          <p className="col-span-10 text-base font-medium text-[#0B1F3A] sm:col-span-11">
-                            <strong>{feature.title}</strong> — {feature.description}
-                          </p>
-                        </li>
-                      ))}
-                    </ol>
-                  ),
-                },
-              ]}
-            />
-          </FadeUp>
+          <SectionHeader title="What We Deliver" />
+          <DetailCardGrid label="What We Deliver" items={solution.features} />
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
             <p className="text-lg font-semibold text-[#0B1F3A]">{solution.contactPrompt}</p>
             <ContactCta label="Let's Talk" />

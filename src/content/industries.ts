@@ -33,9 +33,9 @@ export const industries: Industry[] = [
     description: "Connect inventory, shipment and sales data to reduce stockouts and deliver on time.",
     challenge: "When inventory updates arrive after dispatch, teams have to plan shipments using outdated stock levels. Late reports can hide shortages until orders are due.",
     useCases: [
-      { title: "Early shipment reporting", description: "Schedule warehouse loads so food distributors have reports ready earlier in the working day." },
-      { title: "Inventory monitoring", description: "Combine sales and inventory data to identify products at risk of selling out." },
-      { title: "Financial reporting checks", description: "Validate financial indicators and connect new data sources across logistics and manufacturing operations." },
+      { icon: "Truck", title: "Early shipment reporting", description: "Schedule warehouse loads so food distributors have reports ready earlier in the working day." },
+      { icon: "PackageSearch", title: "Inventory monitoring", description: "Combine sales and inventory data to identify products at risk of selling out." },
+      { icon: "FileCheck2", title: "Financial reporting checks", description: "Validate financial indicators and connect new data sources across logistics and manufacturing operations." },
     ],
   },
   {
@@ -45,9 +45,9 @@ export const industries: Industry[] = [
     description: "Upgrade banking databases and automate guarantee and claim checks to reduce manual errors.",
     challenge: "Credit teams need to verify claims and approvals against accurate records. Manual checks slow reviews, especially when teams are moving data between banking systems.",
     useCases: [
-      { title: "Core banking migration", description: "Redesign core banking databases and reconcile records between the old and new systems." },
-      { title: "Claims automation", description: "Route claims for review and automate approval checks and financial validations." },
-      { title: "Audit processing", description: "Improve audit processing so teams can review transactions sooner." },
+      { icon: "Landmark", title: "Core banking migration", description: "Redesign core banking databases and reconcile records between the old and new systems." },
+      { icon: "Workflow", title: "Claims automation", description: "Route claims for review and automate approval checks and financial validations." },
+      { icon: "FileSearch", title: "Audit processing", description: "Improve audit processing so teams can review transactions sooner." },
     ],
   },
   {
@@ -57,8 +57,8 @@ export const industries: Industry[] = [
     description: "Unify reservation, property and finance data to track occupancy and grow revenue.",
     challenge: "After an acquisition, hotel teams may run the same processes in separate cloud systems. Separate booking and finance records can also make it difficult to compare performance across properties.",
     useCases: [
-      { title: "Cloud consolidation", description: "Consolidate cloud environments after a hotel acquisition and optimize scheduled jobs." },
-      { title: "Property performance reporting", description: "Bring reservation and revenue data together to compare occupancy across properties." },
+      { icon: "Cloud", title: "Cloud consolidation", description: "Consolidate cloud environments after a hotel acquisition and optimize scheduled jobs." },
+      { icon: "Building2", title: "Property performance reporting", description: "Bring reservation and revenue data together to compare occupancy across properties." },
     ],
   },
   {
@@ -68,9 +68,9 @@ export const industries: Industry[] = [
     description: "Turn meter and asset data into demand forecasts and smarter maintenance plans.",
     challenge: "Utilities collect large volumes of meter readings and equipment data. Operators need to distinguish normal demand changes from signs of a fault before service is interrupted.",
     useCases: [
-      { title: "Outage prediction", description: "Analyze smart meter readings to spot unusual usage and predict outages." },
-      { title: "Demand forecasting", description: "Forecast demand to help operators balance loads across the network." },
-      { title: "Maintenance planning", description: "Schedule maintenance based on equipment condition and performance." },
+      { icon: "Zap", title: "Outage prediction", description: "Analyze smart meter readings to spot unusual usage and predict outages." },
+      { icon: "TrendingUp", title: "Demand forecasting", description: "Forecast demand to help operators balance loads across the network." },
+      { icon: "CalendarCog", title: "Maintenance planning", description: "Schedule maintenance based on equipment condition and performance." },
     ],
   },
   {
@@ -80,8 +80,8 @@ export const industries: Industry[] = [
     description: "Connect event sales and order data for consistent reporting as your systems evolve.",
     challenge: "When events teams upgrade sales or order systems, differences in reporting fields can interrupt familiar reports and make sales figures hard to compare.",
     useCases: [
-      { title: "Sales data integration", description: "Map new sales and order records to existing reporting fields." },
-      { title: "Reporting continuity", description: "Compare old and new report outputs before a system upgrade goes live." },
+      { icon: "ShoppingCart", title: "Sales data integration", description: "Map new sales and order records to existing reporting fields." },
+      { icon: "GitCompareArrows", title: "Reporting continuity", description: "Compare old and new report outputs before a system upgrade goes live." },
     ],
   },
 ];

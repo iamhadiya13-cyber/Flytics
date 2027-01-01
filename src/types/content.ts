@@ -5,6 +5,16 @@
 /** Icon name from lucide-react */
 export type IconName = string;
 
+export type DetailCardIcon =
+  | "Bot" | "BrainCircuit" | "Building2" | "Cable" | "Calculator" | "CalendarCog"
+  | "ChartNoAxesColumn" | "ChartNoAxesCombined" | "ClipboardCheck" | "Cloud" | "CloudUpload"
+  | "Crosshair" | "DatabaseBackup" | "DatabaseZap" | "DraftingCompass" | "FileCheck2"
+  | "FileCode" | "FileSearch" | "Files" | "Gauge" | "GitCompareArrows" | "Landmark" | "Layers"
+  | "Lightbulb" | "Link2" | "NotebookTabs" | "PackageSearch" | "PanelsTopLeft" | "Plug"
+  | "Presentation" | "Radio" | "Repeat2" | "Rocket" | "Route" | "ServerCog" | "ShieldAlert"
+  | "ShieldCheck" | "ShoppingCart" | "SlidersHorizontal" | "Target" | "Timer" | "TrendingUp"
+  | "Truck" | "Workflow" | "Wrench" | "Zap";
+
 /** A solution / service offering */
 export interface Solution {
   category: "Solution" | "Service";
@@ -19,7 +29,7 @@ export interface Solution {
   icon: IconName;
   contactLabel: string;
   contactPrompt: string;
-  features: { title: string; description: string; overviewTitle?: string }[];
+  features: { title: string; description: string; overviewTitle?: string; icon?: DetailCardIcon }[];
   /** measured outcomes; leave empty until real figures exist */
   outcomes: string[];
   /** Performance figure shown on the detail page. */
@@ -95,7 +105,7 @@ export interface Industry {
   useCases: {
     title: string;
     description: string;
-    icon?: "Layers" | "ChartNoAxesCombined" | "ShieldAlert" | "Wrench" | "Calculator";
+    icon?: DetailCardIcon;
   }[];
   icon: IconName;
 }

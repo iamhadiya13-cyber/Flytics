@@ -20,22 +20,27 @@ export const solutions: Solution[] = [
     features: [
       {
         title: "Data Source Assessment",
+        icon: "DatabaseZap",
         description: "Review your data sources, find what's slowing your reports and decide what to fix first.",
       },
       {
         title: "Data Architecture Planning",
+        icon: "DraftingCompass",
         description: "Plan how to organize your data around your budget and each team's reporting needs.",
       },
       {
         title: "Data Unification & Cloud Migration",
+        icon: "CloudUpload",
         description: "Bring data from all your systems into one place and move existing processes to the cloud.",
       },
       {
         title: "Data Performance Optimization",
+        icon: "Gauge",
         description: "Fix slow or failing data updates and reduce unused cloud capacity.",
       },
       {
         title: "Managed Data Services",
+        icon: "DatabaseBackup",
         description: "Keep your data flowing with ongoing monitoring, fixes and new source connections.",
       },
     ],
@@ -59,22 +64,27 @@ export const solutions: Solution[] = [
     features: [
       {
         title: "Reporting Assessment",
+        icon: "ClipboardCheck",
         description: "Review your reports and find where figures are missing, repeated or don't match.",
       },
       {
         title: "Performance Tracking Strategy",
+        icon: "Target",
         description: "Agree on the goals to track and choose the right reporting tools.",
       },
       {
         title: "Dashboard Design & Creation",
+        icon: "PanelsTopLeft",
         description: "Get automatically updated dashboards for leaders and frontline teams.",
       },
       {
         title: "Dashboard Performance Optimization",
+        icon: "Timer",
         description: "Speed up slow dashboards, remove duplicate reports and make them easier to use.",
       },
       {
         title: "Managed Reporting Services",
+        icon: "Files",
         description: "Get help with report requests, fixes and new pages. Pay only for the support hours you use.",
       },
     ],
@@ -98,22 +108,27 @@ export const solutions: Solution[] = [
     features: [
       {
         title: "System Connectivity Assessment",
+        icon: "Cable",
         description: "Find where information gets stuck or entered twice, and what to connect first.",
       },
       {
         title: "Integration Planning",
+        icon: "Route",
         description: "Decide what to connect first, making the most of your current tools.",
       },
       {
         title: "System Connection & Automation",
+        icon: "Plug",
         description: "Connect your business systems and test them with real records before launch.",
       },
       {
         title: "Integration Performance Optimization",
+        icon: "SlidersHorizontal",
         description: "Fix slow or failing transfers, remove manual workarounds and prepare for growth.",
       },
       {
         title: "Managed Integration Services",
+        icon: "ServerCog",
         description: "Keep systems connected with ongoing monitoring and updates. Pay only for the support hours you use.",
       },
     ],
@@ -137,22 +152,27 @@ export const solutions: Solution[] = [
     features: [
       {
         title: "AI Opportunity Assessment",
+        icon: "Lightbulb",
         description: "Find where AI can add value and whether your data is ready.",
       },
       {
         title: "AI Strategy Planning",
+        icon: "BrainCircuit",
         description: "Rank opportunities, define success and decide whether to build or buy.",
       },
       {
         title: "AI Solution Creation & Rollout",
+        icon: "Rocket",
         description: "Test on your own data, then launch AI in the tools your teams already use.",
       },
       {
         title: "AI Accuracy Optimization",
+        icon: "Crosshair",
         description: "Refresh your AI with current data so it keeps pace with your business.",
       },
       {
         title: "Managed AI Services",
+        icon: "Bot",
         description: "We monitor accuracy and usage, retrain when results slip and report progress against your goals.",
       },
     ],
@@ -177,21 +197,25 @@ export const solutions: Solution[] = [
     features: [
       {
         title: "Disruption Monitoring",
+        icon: "Radio",
         overviewTitle: "Disruption monitoring",
         description: "Track news and risk data with AI that sorts alerts, so your team sees what matters.",
       },
       {
         title: "Supplier Risk Scoring",
+        icon: "ShieldCheck",
         overviewTitle: "Supplier risk scoring",
         description: "Score supplier risk and trace affected products through bills of materials.",
       },
       {
         title: "Revenue Impact Assessment",
+        icon: "ChartNoAxesColumn",
         overviewTitle: "Revenue impact assessment",
         description: "Estimate revenue at risk using inventory levels and open orders.",
       },
       {
         title: "Executive Briefings & Disruption Insights",
+        icon: "Presentation",
         description: "Keep leaders updated automatically and let teams ask about disruptions in everyday language.",
       },
     ],
@@ -216,20 +240,24 @@ export const solutions: Solution[] = [
     features: [
       {
         title: "Automated Workflow Conversion",
+        icon: "Repeat2",
         description: "Convert single queries or whole batches into cloud-compatible code.",
       },
       {
         title: "Legacy ETL Connectivity",
+        icon: "Link2",
         overviewTitle: "Legacy ETL connectivity",
         description: "Connect to legacy ETL systems and import existing workflows directly, reducing manual effort.",
       },
       {
         title: "Complex Logic Conversion",
+        icon: "FileCode",
         overviewTitle: "AI-Powered Logic conversion",
         description: "Handle advanced queries and custom functions with less manual effort.",
       },
       {
         title: "Databricks-Ready Output",
+        icon: "NotebookTabs",
         overviewTitle: "Cloud-Ready Output",
         description: "Review and test converted work in cloud notebooks before going live.",
       },
