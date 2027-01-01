@@ -9,6 +9,7 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import PartnerStrip from "@/components/sections/PartnerStrip";
 import ContactCta from "@/components/layout/ContactCta";
 import AboutCards from "./AboutCards";
+import Card from "@/components/ui/Card";
 
 const introduction = "We turn scattered information into reliable data foundations, so your business can act faster, cut manual effort and decide with confidence.";
 
@@ -142,24 +143,32 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-label="Why Choose Flytics" className="border-t border-[#E3ECF5] bg-[#F6F9FC] py-14 lg:py-16">
-        <div className={`${container} grid items-start gap-7 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-12`}>
+      <section aria-label="Why Choose Flytics" className={section}>
+        <div className={container}>
           <SectionHeader
             eyebrow="Why Choose Flytics"
             title="One Partner for Your Data Journey"
             description="Fewer handoffs, clearer accountability and solutions that grow with your business."
             className="[&>h2]:max-w-none"
           />
-          <ul className="divide-y divide-[#E3ECF5] rounded-2xl border border-[#E3ECF5] bg-white px-4 shadow-sm sm:px-6">
-            {advantages.map(({ title, description, icon: Icon }) => (
-              <li key={title} className="flex items-start gap-3 py-4 sm:gap-4">
-                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#E8F1FA] text-[#2F6199]">
-                  <Icon aria-hidden="true" className="size-5" />
-                </span>
-                <div className="min-w-0">
-                  <h3 className="text-lg font-bold leading-snug text-[#0B1F3A]">{title}</h3>
-                  <p className="mt-1 text-base leading-relaxed text-[#5B6B80]">{description}</p>
-                </div>
+          <ul className="mt-8 grid gap-5 sm:grid-cols-2 xl:mt-12 xl:grid-cols-5 xl:pb-16">
+            {advantages.map(({ title, description, icon: Icon }, index) => (
+              <li key={title} className="relative min-w-0 xl:even:top-12">
+                {index < advantages.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute left-1/2 hidden h-[4.5rem] w-[calc(100%+1.25rem)] rounded-md border-2 border-dashed border-[#A7BDD3] xl:block ${
+                      index % 2 === 0 ? "-top-4 border-b-0" : "-bottom-4 border-t-0"
+                    }`}
+                  />
+                )}
+                <Card hover={false} className="relative z-10 h-full xl:p-5">
+                  <span className="inline-flex size-12 items-center justify-center rounded-xl bg-[#E8F1FA] text-[#2F6199]">
+                    <Icon aria-hidden="true" className="size-5" />
+                  </span>
+                  <h3 className="mt-4 text-xl font-bold leading-snug text-[#0B1F3A]">{title}</h3>
+                  <p className="mt-2 text-base leading-relaxed text-[#5B6B80]">{description}</p>
+                </Card>
               </li>
             ))}
           </ul>

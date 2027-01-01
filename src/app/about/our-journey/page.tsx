@@ -1,5 +1,5 @@
 ﻿import type { Metadata } from "next";
-import { ChartNoAxesCombined, Cloud, Cpu, Network } from "lucide-react";
+import { ChartNoAxesCombined, Cloud, Cpu, Database, Globe, Network, Workflow } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import SectionHeader from "@/components/ui/SectionHeader";
 import AboutCards from "../AboutCards";
@@ -36,11 +36,11 @@ const focusAreas = [
 ];
 
 const milestones = [
-  { year: "2022", description: "Started Oracle analytics services and successfully completed 2 projects." },
-  { year: "2023", description: "Streamlined our Oracle services and successfully completed 4 projects." },
-  { year: "2024", description: "Launched Azure and Snowflake services and successfully completed 7 projects." },
-  { year: "2025", description: "Enhanced our AI and machine learning services and expanded our market focus in EMEA and APAC." },
-  { year: "2026–2027", description: "Working with AWS, Fivetran and Databricks to automate data movement, modernize data platforms and support AI-driven solutions." },
+  { year: "2022", icon: Database, description: "Started Oracle analytics services and successfully completed 2 projects." },
+  { year: "2023", icon: ChartNoAxesCombined, description: "Streamlined our Oracle services and successfully completed 4 projects." },
+  { year: "2024", icon: Cloud, description: "Launched Azure and Snowflake services and successfully completed 7 projects." },
+  { year: "2025", icon: Globe, description: "Enhanced our AI and machine learning services and expanded our market focus in EMEA and APAC." },
+  { year: "2026–2027", icon: Workflow, description: "Working with AWS, Fivetran and Databricks to automate data movement, modernize data platforms and support AI-driven solutions." },
 ];
 
 export default function OurJourneyPage() {
@@ -73,16 +73,20 @@ export default function OurJourneyPage() {
         </div>
       </section>
 
-      <section aria-label="Our Milestones" className="border-t border-[#E3ECF5] bg-[#F6F9FC] py-14 lg:py-16">
+      <section aria-label="Our Milestones" className="border-t border-[#E3ECF5] bg-white py-14 lg:py-16">
         <div className="mx-auto max-w-[1200px] px-4 md:px-8">
           <SectionHeader title="Our Milestones" />
-          <ol role="list" className="relative mt-8 grid gap-4 lg:grid-cols-5">
-            {milestones.map(({ year, description }) => (
-              <li key={year} className="relative grid min-w-0 grid-cols-[1rem_minmax(0,1fr)] gap-3 before:absolute before:top-5 before:bottom-[-2.25rem] before:left-[7px] before:w-px before:bg-[#B8D0E9] last:before:hidden lg:grid-cols-1 lg:grid-rows-[1rem_1fr] lg:gap-4 lg:before:top-[7px] lg:before:right-[-1rem] lg:before:bottom-auto lg:before:left-5 lg:before:h-px lg:before:w-auto">
-                <span aria-hidden="true" className="relative mt-5 size-4 rounded-full border-4 border-[#F6F9FC] bg-[#F99F33] ring-1 ring-[#B8D0E9] lg:mt-0" />
-                <div className="rounded-2xl border border-[#E3ECF5] bg-white p-4 shadow-sm xl:p-5">
+          <ol role="list" className="relative mt-9 grid gap-7 lg:mt-12 lg:grid-cols-5 lg:gap-0 lg:before:absolute lg:before:inset-x-[10%] lg:before:top-2 lg:before:h-px lg:before:bg-[#A7BDD3]">
+            {milestones.map(({ year, description, icon: Icon }) => (
+              <li key={year} className="group relative min-w-0 pl-8 before:absolute before:top-2 before:-bottom-9 before:left-[7.5px] before:w-px before:bg-[#A7BDD3] last:before:hidden lg:px-3 lg:pt-[8.5rem] lg:even:pt-[4.5rem] lg:text-center lg:before:hidden">
+                <span aria-hidden="true" className="absolute left-0 top-0 size-4 rounded-full bg-[#2F6199] ring-4 ring-white lg:left-1/2 lg:-translate-x-1/2" />
+                <span aria-hidden="true" className="absolute left-1/2 top-4 hidden h-28 w-px bg-[#A7BDD3] lg:block lg:group-even:h-12" />
+                <div>
                   <h3 className="text-2xl font-bold leading-snug tracking-tight text-[#0B1F3A]">{year}</h3>
                   <p className="mt-2 text-base leading-relaxed text-[#5B6B80]">{description}</p>
+                  <span className="mt-4 inline-flex size-12 items-center justify-center rounded-xl bg-[#E8F1FA] text-[#2F6199]">
+                    <Icon aria-hidden="true" className="size-6" />
+                  </span>
                 </div>
               </li>
             ))}
